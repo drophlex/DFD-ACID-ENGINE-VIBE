@@ -42,11 +42,21 @@ jobs:
             build/vibe-check.txt
             build/run/*.png
             build/run/result.json
-      - name: Release (tags v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Is this version released yet? (firmware.json "version" -> tag v<version>)
+        id: ver
+        if: github.event_name == 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./dfd-acid-engine/firmware.json').version")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=0" >> "$GITHUB_OUTPUT"; else echo "new=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Release (a new version on main, or a tag v*)
+        if: (github.ref == 'refs/heads/main' && steps.ver.outputs.new == '1') || startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: DFD ACID ENGINE ${{ github.ref_name }} · Vibe for VIBE FM
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: DFD ACID ENGINE ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || steps.ver.outputs.tag }} · Vibe for VIBE FM
           make_latest: true
           body_path: RELEASE_NOTES.md
           files: |
