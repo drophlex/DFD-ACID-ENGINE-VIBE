@@ -6,7 +6,7 @@
 
 It uses the 480 × 320 screen, the 16 pads as the steps, the four knobs plus A / B, IN 1 (sidechain and squelch), sample-exact MIDI out, CV / gate, the DAW's song position, the stage and the Editor.
 
-Built and checked by GitHub Actions with the VIBE FM SDK (`vibe-check` passes). Also tested in the VIBE FM emulator.
+Built and checked by GitHub Actions with the VIBE FM SDK (`vibe-check` passes). Tested by its owner in VIBE FM VST and in the Playground, and in the VIBE FM emulator.
 
 DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO · Instagram @polaris.sound.lab · YouTube @PolarisSoundLab
 Free and open source (GPL-3.0) · Donate: https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=MXN
