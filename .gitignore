@@ -1,0 +1,4 @@
+build/
+dfd-acid-engine/acid_tables.h
+node_modules/
+.DS_Store
