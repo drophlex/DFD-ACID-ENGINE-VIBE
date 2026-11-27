@@ -6,7 +6,7 @@
 
 ![The stage: piano roll, styles, XY pad](docs/images/stage.png)
 
-**DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO**
+**DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO**
 Instagram [@polaris.sound.lab](https://www.instagram.com/polaris.sound.lab/) · YouTube [PolarisSoundLab](https://www.youtube.com/PolarisSoundLab)
 
 [▶ **60-second video**](docs/video/DFD-ACID-ENGINE-VIBE-demo.mp4) · [⤓ **Download**](https://github.com/drophlex/DFD-ACID-ENGINE-VIBE/releases/latest) · [📘 **Manual EN**](manual/DFD-ACID-ENGINE-Vibe-Manual-EN.pdf) · [**ES**](manual/DFD-ACID-ENGINE-Vibe-Manual-ES.pdf)
@@ -86,4 +86,4 @@ Built with the VIBE FM SDK (Apache-2.0, © Sven Trogus). All sound is synthesize
 
 El manual completo en español está en [`manual/`](manual/).
 
-**DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO** — Gratis y de código abierto (GPL-3.0). [Dona con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=MXN).
+**DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO** — Gratis y de código abierto (GPL-3.0). [Dona con PayPal](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=MXN).

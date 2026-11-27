@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * DFD ACID ENGINE – a native Vibe for VIBE FM (VIBE FM SDK 27). DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB ·
- * MÉRIDA, YUCATÁN, MÉXICO. Instagram @polaris.sound.lab · YouTube PolarisSoundLab · donate: PayPal drophlex@gmail.com
+ * YUCATÁN, MÉXICO. Instagram @polaris.sound.lab · YouTube PolarisSoundLab · donate: PayPal drophlex@gmail.com
  *
  * One acid / dirty electro bass voice and its 16-step (up to 64) sequencer – the engine of the web version and the VST3 / AU
  * plug-in (engine/dfd_acid.h, unchanged) – and its pattern generator: 16 styles, 4 scales, 32 variations each, 19 sounds,
@@ -28,7 +28,7 @@ char *strcpy(char *d, const char *s);
 
 VIBE_PARALLEL_AUDIO
 
-#define VERSION "1.2"
+#define VERSION "1.2.1"
 #define MAXLEN 64
 #define C_BG 0x0A0A0A
 #define C_PANEL 0x161616
@@ -414,7 +414,7 @@ static const vibe_card CARDS[] = {
   { "DRIVE", 6, 0 }, { "FILTH & PUMP", 6, "the DIRTY LAB: wavefold, pitch zap, sidechain pump, stutter" }, { "CRUSH & RING", 6, 0 },
   { "GENERATOR", 6, "16 styles x 4 scales x 32 variations - GEN, MUTATE on the device" }, { "GROOVE", 6, 0 }, { "MIDI & KEYS", 6, 0 },
   { "MOVEMENT", 6, 0 }, { "SPACE", 6, 0 }, { "COMPRESSOR", 6, 0 }, { "INPUT", 6, "IN 1: SIDECHAIN ducks the acid, SQUELCH plays it through the acid filter" },
-  { "OUTPUT", 6, "DARK FUNK DURCAL DESIGN - POLARIS SOUND LAB, MERIDA - donate: PayPal drophlex@gmail.com" },
+  { "OUTPUT", 6, "DARK FUNK DURCAL DESIGN - POLARIS SOUND LAB, YUCATAN - donate: PayPal drophlex@gmail.com" },
 };
 void vibe_on_init(float sample_rate)
 {

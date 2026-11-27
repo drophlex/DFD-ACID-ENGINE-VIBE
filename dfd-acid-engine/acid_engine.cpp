@@ -1,6 +1,6 @@
 // DFD ACID ENGINE · VIBE FM: the engine of the web version and the plug-in (engine/dfd_acid.h), unchanged, behind a small C API
 // for the Vibe (main.c). Built freestanding (no libc, no heap, no exceptions); memset / memcpy come from the VIBE FM SDK.
-// DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO · GPL-3.0-or-later
+// DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO · GPL-3.0-or-later
 #include "../engine/dfd_acid.h"
 #include "acid_engine.h"
 using namespace dfd;

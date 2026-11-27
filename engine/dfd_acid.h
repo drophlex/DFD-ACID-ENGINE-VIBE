@@ -1,5 +1,5 @@
 // DFD ACID ENGINE · the sound and the sequencer, one header for every build (web/WASM, VST3/AU, tests)
-// DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO · GPL-3.0-or-later
+// DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · YUCATÁN, MÉXICO · GPL-3.0-or-later
 //
 // No libc, no allocation, no locks: everything is static inside Engine, sized once. process() is real-time safe.
 // A monophonic acid voice (band-limited saw / square, sub, noise; a resonant 4-pole ladder with drive and gain
