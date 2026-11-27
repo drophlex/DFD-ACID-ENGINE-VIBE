@@ -84,6 +84,7 @@ enum P : int {
   P_VOLUME, P_SWING, P_BPM, P_QUALITY, P_MORPH, P_SEED, P_HUMAN,     // dB, 0..0.75, internal BPM, 0 1x 1 2x 2 4x, A/B morph 0..1, seed, humanize 0..1
   P_TRANSPOSE, P_FILL, P_MUTE, P_AUDIO,                               // semitones -24..24, fill held, mute (notes + MIDI), audio out (0 = MIDI only)
   P_VOICE, P_DETUNE, P_PDROP, P_PDEC, P_FOLD, P_PUMP_ON, P_PUMP,      // voice 0 ACID 1 DIRTY 2 FIDGET; stack detune; pitch drop st, its decay s; wavefold; sidechain pump
+  P_GROWL, P_VOWEL, P_WIDTH,                                          // 1.2: formant growl (amount, vowel u-o-a-e-i, moved by the filter envelope), stereo width
   P_COUNT
 };
 struct ParamInfo { const char* id; const char* name; float lo, hi, def; int steps; };   // steps: 0 continuous, n = n choices
@@ -102,6 +103,7 @@ static constexpr ParamInfo PARAMS[P_COUNT] = {
   {"volume","Volume",-36,6,-6,0},{"swing","Swing",0,0.75f,0,0},{"bpm","Tempo",30,300,132,0},{"quality","Quality",0,2,1,3},{"morph","A/B Morph",0,1,0,0},{"seed","Seed",0,65535,1234,0},{"human","Humanize",0,1,0,0},
   {"transpose","Transpose",-24,24,0,0},{"fill","Fill",0,1,0,2},{"mute","Mute",0,1,0,2},{"audio","Audio Out",0,1,1,2},
   {"voice","Voice",0,2,0,3},{"detune","Detune",0,1,0.35f,0},{"pdrop","Pitch Drop",0,24,0,0},{"pdec","Drop Time",0.01f,0.5f,0.08f,0},{"fold","Filth",0,1,0,0},{"pump_on","Pump",0,1,0,2},{"pump","Pump Depth",0,1,0.6f,0},
+  {"growl","Growl",0,1,0,0},{"vowel","Vowel",0,1,0.3f,0},{"width","Width",0,1,0,0},
 };
 
 // ------------------------------------------------------------------ building blocks
@@ -127,8 +129,11 @@ struct Ladder {
     const float k = res * 4.2f, comp = 1.f + res * 1.6f;
     const float G2 = G * G, G4 = G2 * G2;
     const float S = (s[0] * G2 * G + s[1] * G2 + s[2] * G + s[3]) * (1 - G);   // the feedback estimate (states weighted)
-    float u = (x * comp - k * S) / (1 + k * G4);
-    u = tanhf_(u);
+    // 1.2: the drive saturates the input on its own, and the loop keeps the headroom to scream – before, a driven input
+    // clipped the feedback away and the resonance went dull exactly when the line was pushed hardest
+    const float xin = tanhf_(x * comp * 0.6f) * 1.6667f;
+    float u = (xin - k * S) / (1 + k * G4);
+    u = tanhf_(u * 0.45f) * 2.2222f;
     for (int i = 0; i < 4; i++) { const float v = (u - s[i]) * G; const float y = v + s[i]; s[i] = y + v; u = y; }
     return u;
   }
@@ -152,6 +157,7 @@ struct Engine {
   int curStep = -1;                     // for the page's playhead
   // voice
   double pumpFree = 0; float pumpG = 1;
+  float frm[2][2] = {{0, 0}, {0, 0}}, vowelNow = 0.3f, fk1 = 0.05f, fk2 = 0.1f; static constexpr int WMAX = 2048; float wbuf[WMAX] = {}; int wW = 0; float wHp = 0;
   float stk[7] = {0.f, 0.13f, 0.29f, 0.41f, 0.57f, 0.71f, 0.87f}; float pEnv = 0;
   float phase = 0, subPhase = 0, freq = 110, freqTarget = 110, logF = 0, logT = 0;
   float meg = 0, vca = 0, vcaTarget = 0, accCap = 0, accNow = 0, velNow = 1;
@@ -416,6 +422,7 @@ struct Engine {
     const float vcaDecK = expf_(-1.f / (params[P_VCADECAY] * sro));
     const float vAtk = onepole(400.f, sro), vRel = onepole(120.f, sro);
     const float vol = params[P_AUDIO] > 0.5f ? dbToGain(params[P_VOLUME]) : 0.f;
+    const float wK = onepole(260.f, sr);
     for (int i = 0; i < n; i++) {
       procAt = i;
       // the sequencer, at sample resolution
@@ -440,14 +447,39 @@ struct Engine {
       if (d2 > 0.001f) { const float g = 1.f + d2 * 14.f; x = tanhf_(x * g + 0.15f * d2) - tanhf_(0.15f * d2); x /= (1.f + d2 * 1.5f) * 0.5f + 0.5f; }
       { const float t = params[P_TONE]; if (t != 0) { toneLp += (x - toneLp) * 0.18f; x = t > 0 ? x + (x - toneLp) * t * 1.5f : x + (toneLp - x) * (-t); } }
       hp += (x - hp) * onepole(18.f, sr); x -= hp;
+      // growl: two formant band-passes (a vowel u-o-a-e-i) after the filter, pushed open by the envelope and the accent – the
+      // "talking", biting electro bass; then the overdrive above hits them (it runs first here, so the growl stays clear)
+      if (params[P_GROWL] > 0.001f) {
+        const float g = params[P_GROWL];
+        const float want = clampf(params[P_VOWEL] + meg * params[P_ENVMOD] * 0.55f + accNow * params[P_ACCENT] * 0.25f, 0.f, 1.f);
+        vowelNow += (want - vowelNow) * 0.004f;
+        if ((i & 7) == 0) {   // the vowel's two formants, every 8 samples
+          static const float F1[5] = {330, 460, 760, 520, 300}, F2[5] = {720, 820, 1250, 1800, 2350};
+          const float vp = vowelNow * 3.999f; const int vi = (int)vp; const float vf = vp - vi;
+          const float f1 = F1[vi] + (F1[vi + 1] - F1[vi]) * vf, f2 = F2[vi] + (F2[vi + 1] - F2[vi]) * vf;
+          fk1 = 2.f * sinf_(PI * minf(f1, sr * 0.2f) / sr); fk2 = 2.f * sinf_(PI * minf(f2, sr * 0.2f) / sr);
+        }
+        const float q = 0.16f, k1 = fk1, k2 = fk2;
+        const float in = tanhf_(x * 1.6f);
+        { float& lo = frm[0][0]; float& bp = frm[0][1]; const float hi = in - lo - q * bp; bp += k1 * hi; lo += k1 * bp; }
+        { float& lo = frm[1][0]; float& bp = frm[1][1]; const float hi = in - lo - q * bp; bp += k2 * hi; lo += k2 * bp; }
+        const float form = (frm[0][1] + frm[1][1] * 0.85f) * q * 2.2f;
+        x = x * (1.f - g * 0.8f) + form * g * 1.4f;
+      }
       // sidechain pump: ducks on every beat and breathes back, locked to the sequencer (free-running when stopped)
       if (params[P_PUMP_ON] > 0.5f) {
         const double beat = playing ? pos * 0.25 : (pumpFree += 1.0 / (stepLen * 4.0));
         const float t = (float)(beat - (double)(long long)beat), u = 1.f - t;
         const float duck = params[P_PUMP] * (t < 0.012f ? t / 0.012f : u * u * u) ;
-        pumpG += ((1.f - duck) - pumpG) * 0.25f; x *= pumpG;
+        pumpG += ((1.f - duck) - pumpG) * 0.25f; x *= pumpG * (1.f + params[P_PUMP] * 0.6f);   // (1.2: made up, so the pump breathes instead of just getting quieter)
       }
       float L = x, R = x;
+      // width: the side is the voice's highs, 11 ms late – a wide wall that folds back to mono cleanly (the side cancels)
+      if (params[P_WIDTH] > 0.001f) {
+        wbuf[wW] = x; const int d = clampi((int)(sr * 0.011f), 1, WMAX - 1); int r = wW - d; if (r < 0) r += WMAX; if (++wW >= WMAX) wW = 0;
+        const float dl = wbuf[r]; wHp += (dl - wHp) * wK; const float S = (dl - wHp) * params[P_WIDTH] * 0.75f;
+        L = x + S; R = x - S;
+      }
       fx(L, R, stepLen);
       L *= vol; R *= vol;
       // a soft limiter: never past full scale

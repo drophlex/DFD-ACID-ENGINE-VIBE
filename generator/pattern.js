@@ -35,32 +35,37 @@ Object.assign(MODES, {
   d_stab:   {lab: true, name: 'STAB GATE',      rhythm: R('.2 .1 .98 .1 .2 .1 .98 .3 .2 .1 .98 .1 .3 .6 .98 .2'), pal: {0: 6, 12: 3, 7: 2, 3: 1.2}, acc: R('0 0 .9 0 0 0 .9 .2 0 0 .9 0 0 .4 .9 0'), slide: .02, tie: 0, gate: [15, 28], ratchet: .08, motif: 8, range: [4, 7]},
   d_drop:   {lab: true, name: 'DROP RIDE',      rhythm: R('.98 .5 .6 .7 .9 .5 .6 .7 .98 .6 .7 .8 .9 .8 .9 .95'), pal: {0: 6, 12: 4, '-12': 2, 7: 1.2, 10: 1}, acc: R('.8 .1 .2 .4 .7 .1 .2 .4 .8 .2 .3 .5 .7 .5 .6 .8'), slide: .2, tie: .02, gate: [28, 50], ratchet: .15, motif: 16, range: [11, 15]},
 });
-// DIRTY LAB sounds: voice + filth + pump presets, all original
+// DIRTY LAB sounds (1.2): the heavy, distorted electro of the late 2000s – detuned saw walls through wavefolding, a
+// formant growl and two stages of overdrive, crushed, pumped and wide. All original sound design, no samples, no riffs.
 export const DIRTY_SOUNDS = [
-  {name: 'ROTTEN SAW',     snd: {voice: 1, detune: .55, fold: .45, cutoff: 1800, res: .35, envmod: .55, decay: .25, sub: .4, drive: .8, drive2: .55, pdrop: 5, pdec: .04, pump_on: 1, pump: .7, crush_on: 1, crush_bits: 10, crush_mix: .25}},
-  {name: 'TEUTON GRIND',   snd: {voice: 1, detune: .3, fold: .75, cutoff: 1200, res: .5, envmod: .45, decay: .3, sub: .5, drive: 1, drive2: .8, pdrop: 0, pump_on: 1, pump: .8, tone: .3}},
-  {name: 'ZAP CANNON',     snd: {voice: 2, detune: .45, fold: .3, cutoff: 2200, res: .4, envmod: .5, decay: .18, drive: .7, drive2: .5, pdrop: 14, pdec: .06, pump_on: 1, pump: .6}},
-  {name: 'OCTAVE MONSTER', snd: {voice: 1, detune: .7, fold: .2, cutoff: 900, res: .3, envmod: .7, decay: .22, sub: .6, drive: .7, drive2: .4, pdrop: 2, pdec: .03, pump_on: 1, pump: .75}},
-  {name: '8-BIT BRUISER',  snd: {voice: 0, wave: 1, pw: .25, cutoff: 3000, res: .3, envmod: .3, decay: .2, drive: .6, drive2: .6, crush_on: 1, crush_bits: 5, crush_rate: .55, crush_mix: .7, pump_on: 1, pump: .6}},
-  {name: 'SQUEAL PIG',     snd: {voice: 0, wave: 0, cutoff: 700, res: .93, envmod: .85, decay: .3, drive: .9, drive2: .7, fold: .3, pump_on: 1, pump: .5, dly_mix: .18}},
-  {name: 'BASS SLAB',      snd: {voice: 1, detune: .2, fold: .15, cutoff: 500, res: .25, envmod: .35, decay: .4, sub: .8, drive: .6, drive2: .3, pump_on: 1, pump: .85}},
-  {name: 'GUTTER STAB',    snd: {voice: 1, detune: .4, fold: .55, cutoff: 2600, res: .45, envmod: .7, decay: .12, sub: .3, drive: .9, drive2: .6, pdrop: 7, pdec: .025, pump_on: 1, pump: .65, crush_on: 1, crush_bits: 8, crush_mix: .35}},
-  {name: 'RAVE SIREN',     snd: {voice: 2, detune: .9, fold: .4, cutoff: 3500, res: .55, envmod: .4, decay: .5, drive: .5, drive2: .5, pdrop: 24, pdec: .25, pump_on: 1, pump: .5, rev_on: 1}},
+  {name: 'ROTTEN SAW',      snd: {voice: 1, detune: .6, fold: .5, cutoff: 1500, res: .4, envmod: .6, decay: .24, accent: .8, sub: .45, drive: .85, drive2: .7, tone: .2, pdrop: 5, pdec: .035, growl: .35, vowel: .25, pump_on: 1, pump: .72, crush_on: 1, crush_bits: 10, crush_mix: .25, width: .6}},
+  {name: 'TEUTON GRIND',    snd: {voice: 1, detune: .35, fold: .8, cutoff: 1000, res: .55, envmod: .5, decay: .3, accent: .7, sub: .55, drive: 1, drive2: .85, tone: .1, growl: .55, vowel: .1, pump_on: 1, pump: .8, width: .45}},
+  {name: 'TALKING FILTH',   snd: {voice: 1, detune: .45, fold: .6, cutoff: 900, res: .5, envmod: .75, decay: .28, accent: .9, sub: .5, drive: .9, drive2: .75, growl: .85, vowel: .05, pump_on: 1, pump: .7, crush_on: 1, crush_bits: 11, crush_mix: .2, width: .55}},
+  {name: 'ZAP CANNON',      snd: {voice: 2, detune: .5, fold: .35, cutoff: 2000, res: .45, envmod: .55, decay: .16, accent: .8, drive: .8, drive2: .65, tone: .25, pdrop: 16, pdec: .055, growl: .2, vowel: .6, pump_on: 1, pump: .62, width: .7}},
+  {name: 'OCTAVE MONSTER',  snd: {voice: 1, detune: .75, fold: .3, cutoff: 800, res: .35, envmod: .7, decay: .22, accent: .75, sub: .7, drive: .8, drive2: .55, pdrop: 2, pdec: .03, growl: .4, vowel: .3, pump_on: 1, pump: .78, width: .5}},
+  {name: 'BROKEN SPEAKER',  snd: {voice: 0, wave: 1, pw: .22, cutoff: 2600, res: .35, envmod: .35, decay: .2, accent: .8, sub: .4, drive: .9, drive2: 1, tone: .35, crush_on: 1, crush_bits: 5, crush_mix: .65, pump_on: 1, pump: .65, width: .3}},
+  {name: 'SQUEAL PIG',      snd: {voice: 0, wave: 0, cutoff: 620, res: .94, envmod: .85, decay: .3, accent: .95, drive: 1, drive2: .8, tone: .2, fold: .35, growl: .3, vowel: .7, pump_on: 1, pump: .55, dly_mix: .16, width: .35}},
+  {name: 'ACID FILTH',      snd: {voice: 0, wave: 0, cutoff: 480, res: .9, envmod: .7, decay: .26, accent: .9, sub: .35, drive: .95, drive2: .9, tone: .15, fold: .55, pump_on: 1, pump: .6, crush_on: 1, crush_bits: 9, crush_mix: .2, width: .4}},
+  {name: 'GUTTER STAB',     snd: {voice: 1, detune: .45, fold: .6, cutoff: 2400, res: .5, envmod: .75, decay: .11, accent: .85, sub: .3, drive: .95, drive2: .7, pdrop: 7, pdec: .022, growl: .45, vowel: .55, pump_on: 1, pump: .68, crush_on: 1, crush_bits: 8, crush_mix: .35, width: .75}},
+  {name: 'BASS SLAB',       snd: {voice: 1, detune: .22, fold: .2, cutoff: 450, res: .3, envmod: .4, decay: .4, sub: .85, drive: .7, drive2: .45, growl: .25, vowel: .0, pump_on: 1, pump: .85, width: .25}},
+  {name: 'RAVE SIREN',      snd: {voice: 2, detune: .9, fold: .4, cutoff: 3200, res: .55, envmod: .4, decay: .5, drive: .6, drive2: .6, pdrop: 24, pdec: .25, growl: .15, vowel: .8, pump_on: 1, pump: .5, rev_on: 1, width: .8}},
 ];
 export const DIRTY_MODES = ['d_octave', 'd_zap', 'd_grind', 'd_call', 'd_stab', 'd_drop'];
 // each style's own sound: applied when you pick the style (the voice, the filter, the dirt, the pump)
-export const SOUND_KEYS = ['voice', 'wave', 'pw', 'sub', 'detune', 'pdrop', 'pdec', 'fold', 'cutoff', 'res', 'envmod', 'decay', 'accent', 'drive', 'drive2', 'tone', 'pump_on', 'pump', 'crush_on', 'crush_bits', 'crush_mix', 'ring_on', 'dyn_on', 'mod_on', 'dly_mix', 'rev_on'];
+export const SOUND_KEYS = ['voice', 'wave', 'pw', 'sub', 'detune', 'pdrop', 'pdec', 'fold', 'cutoff', 'res', 'envmod', 'decay', 'accent', 'drive', 'drive2', 'tone', 'pump_on', 'pump', 'crush_on', 'crush_bits', 'crush_mix', 'ring_on', 'dyn_on', 'mod_on', 'dly_mix', 'rev_on', 'growl', 'vowel', 'width'];
+// 1.2: ACID HOUSE / TECHNO are the screaming early-90s 303 – resonance near the edge, a short snappy envelope, hard accents
+// and the line pushed through overdrive so the resonance peak shrieks as the cutoff climbs
 export const STYLE_SOUND = {
-  acid:       {voice: 0, wave: 0, cutoff: 430, res: .8, envmod: .62, decay: .42, drive: .35},
-  techno:     {voice: 0, wave: 0, cutoff: 520, res: .84, envmod: .55, decay: .3, drive: .55, drive2: .3},
-  filter:     {voice: 1, detune: .25, wave: .2, cutoff: 900, res: .45, envmod: .3, decay: .8, sub: .3, pump_on: 1, pump: .55},
-  bigbeat:    {voice: 0, wave: .4, cutoff: 700, res: .6, envmod: .55, decay: .35, drive: .7, drive2: .4},
-  rave:       {voice: 2, detune: .35, cutoff: 1400, res: .5, envmod: .4, decay: .35, drive: .45},
-  braindance: {voice: 0, cutoff: 600, res: .86, envmod: .7, decay: .25, crush_on: 1, crush_bits: 9, crush_mix: .3},
-  electro:    {voice: 0, wave: 1, pw: .4, cutoff: 800, res: .55, envmod: .5, decay: .2, drive: .5},
-  hypnotic:   {voice: 0, cutoff: 360, res: .76, envmod: .45, decay: 1, dly_mix: .3},
-  dirty:      {voice: 1, detune: .55, fold: .45, cutoff: 1800, res: .35, envmod: .55, decay: .25, sub: .4, drive: .8, drive2: .55, pdrop: 5, pdec: .04, pump_on: 1, pump: .7, crush_on: 1, crush_bits: 10, crush_mix: .25},
-  fidget:     {voice: 2, detune: .4, cutoff: 1500, res: .55, envmod: .6, decay: .2, drive: .6, drive2: .4, pdrop: 12, pdec: .07, pump_on: 1, pump: .5},
+  acid:       {voice: 0, wave: 0, cutoff: 360, res: .9, envmod: .58, decay: .34, accent: .88, drive: .5, drive2: .55, tone: .15, dly_mix: .14},
+  techno:     {voice: 0, wave: 0, cutoff: 440, res: .92, envmod: .52, decay: .26, accent: .9, drive: .7, drive2: .65, tone: .2, width: .2},
+  filter:     {voice: 1, detune: .25, wave: .2, cutoff: 900, res: .45, envmod: .3, decay: .8, sub: .3, pump_on: 1, pump: .55, width: .5},
+  bigbeat:    {voice: 0, wave: .4, cutoff: 650, res: .7, envmod: .6, decay: .32, accent: .8, drive: .85, drive2: .6, tone: .15},
+  rave:       {voice: 2, detune: .35, cutoff: 1400, res: .55, envmod: .45, decay: .32, drive: .55, drive2: .35, width: .6},
+  braindance: {voice: 0, cutoff: 560, res: .88, envmod: .72, decay: .24, accent: .8, drive: .4, crush_on: 1, crush_bits: 9, crush_mix: .3},
+  electro:    {voice: 0, wave: 1, pw: .4, cutoff: 760, res: .6, envmod: .55, decay: .2, drive: .65, drive2: .45, growl: .2, vowel: .4},
+  hypnotic:   {voice: 0, cutoff: 340, res: .8, envmod: .45, decay: 1, dly_mix: .3, width: .3},
+  dirty:      {...DIRTY_SOUNDS[0].snd},
+  fidget:     {voice: 2, detune: .4, cutoff: 1500, res: .55, envmod: .6, decay: .2, drive: .7, drive2: .5, pdrop: 12, pdec: .07, growl: .3, vowel: .65, pump_on: 1, pump: .55, width: .6},
 };
 const ALIAS = {broken: 'braindance', mutant: 'braindance', funk: 'filter', minimal: 'hypnotic'};
 export const styleOf = m => MODES[m] || MODES[ALIAS[m]] || MODES.acid;
@@ -81,7 +86,7 @@ export const COND_LIST = [0, 1, 2, 3, 4, COND.ab(1, 2), COND.ab(2, 2), COND.ab(1
 // original DFD / POLARIS factory patterns: a style, a key, a seed and a sound
 const STYLE_SOUND_REF = (k, extra = {}) => ({...STYLE_SOUND[k], ...extra});
 export const PRESETS = [
-  {name: 'DFD / NIGHT SIGNAL',      mode: 'acid',     root: 36, scale: 'minor',     bpm: 132, seed: 617,   snd: {cutoff: 430, res: .79, envmod: .62, decay: .42, drive: .43, dly_mix: .2}},
+  {name: 'DFD / NIGHT SIGNAL',      mode: 'acid',     root: 36, scale: 'minor',     bpm: 132, seed: 617,   snd: {cutoff: 380, res: .9, envmod: .6, decay: .34, accent: .88, drive: .55, drive2: .55, tone: .15, dly_mix: .16}},
   {name: 'POLARIS / GLASS TEETH',   mode: 'rave', root: 38, scale: 'phrygian',  bpm: 158, seed: 16044, snd: {cutoff: 890, res: .88, envmod: .5, decay: .25, drive: .51, crush_on: 1, crush_mix: .3}},
   {name: 'DFD / REACTION 04',       mode: 'bigbeat',  root: 41, scale: 'dorian',    bpm: 146, seed: 31471, snd: {cutoff: 720, res: .68, envmod: .75, decay: .5, drive: .73, drive2: .35}},
   {name: 'DARK FUNK / VIRUS',       mode: 'braindance', root: 33, scale: 'chromatic', bpm: 172, seed: 46898, snd: {cutoff: 520, res: .91, envmod: .7, decay: .3, drive: .82, ring_on: 1, ring_mix: .25}},
@@ -92,7 +97,9 @@ export const PRESETS = [
   {name: 'DFD / MÁQUINA 808',       mode: 'electro',  root: 36, scale: 'phrygian',  bpm: 128, seed: 2718,  snd: {cutoff: 650, res: .6, envmod: .5, decay: .22, wave: 1, pw: .5, dyn_on: 1, dyn_rate: 8}},
   {name: 'DFD / FILTH MACHINE',      mode: 'dirty',    root: 33, scale: 'minor',     bpm: 128, seed: 6666,  snd: STYLE_SOUND_REF('dirty')},
   {name: 'POLARIS / ZAP ZAP',        mode: 'fidget',   root: 36, scale: 'dorian',    bpm: 130, seed: 3030,  snd: STYLE_SOUND_REF('fidget', {pdrop: 9})},
-  {name: 'DARK FUNK / ÁCIDO RITUAL', mode: 'acid',    root: 38, scale: 'locrian',   bpm: 140, seed: 1999,  snd: {cutoff: 470, res: .9, envmod: .8, decay: .4, drive: .6, stut_on: 0}},
+  {name: 'DARK FUNK / ÁCIDO RITUAL', mode: 'acid',    root: 38, scale: 'locrian',   bpm: 140, seed: 1999,  snd: {cutoff: 420, res: .93, envmod: .7, decay: .3, accent: .92, drive: .7, drive2: .7, tone: .2}},
+  {name: 'DFD / HIGHER SIGNAL',      mode: 'techno',  root: 36, scale: 'phrygian',  bpm: 136, seed: 4242,  snd: {cutoff: 300, res: .93, envmod: .5, decay: .28, accent: .9, drive: .75, drive2: .7, tone: .2, dly_mix: .12}},
+  {name: 'DFD / TALKING FILTH',      mode: 'd_call',  root: 33, scale: 'minor',     bpm: 128, seed: 1313,  snd: {voice: 1, detune: .45, fold: .6, cutoff: 900, res: .5, envmod: .75, decay: .28, growl: .85, vowel: .05, drive2: .75, pump_on: 1, width: .55}},
 ];
 
 export function rng(seed = Date.now()) { let s = (seed >>> 0) || 1; return () => { s = (Math.imul(1664525, s) + 1013904223) >>> 0; return s / 4294967296; }; }

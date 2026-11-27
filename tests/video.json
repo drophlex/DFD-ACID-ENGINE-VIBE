@@ -1,26 +1,801 @@
-{"seconds": 62, "title": "DFD ACID ENGINE", "subtitle": "acid & dirty electro bass machine  ·  a Vibe for VIBE FM", "accent": "#C1FF3A", "bg": "#0A0A0A",
- "footer": "Dark Funk Durcal design  ·  Polaris Sound Lab, Mérida", "input": "guitar.wav", "input_at": 41,
- "steps": [
- {"t":0.3,"ev":[3,23,1,0]},{"t":0.35,"ev":[3,23,0,0]},
- {"t":0.6,"caption":"Press PLAY: a squelching acid line","sub":"16 styles x 4 scales x 32 variations  ·  every line usable","dur":6},
- {"t":4.0,"ev":[4,4,0,-12]},{"t":5.0,"ev":[4,5,0,20]},{"t":6.0,"ev":[4,4,0,30]},
- {"t":7.0,"ev":[4,6,0,1]},{"t":10.0,"ev":[4,6,0,1]},
- {"t":7.0,"caption":"DATA: the next line  ·  A / B: cutoff and resonance","sub":"the line changes on the spot, always in the scale","dur":6},
- {"t":13.5,"ev":[4,0,0,3]},
- {"t":13.5,"caption":"16 styles","sub":"acid house, acid techno, big beat, rave, braindance, electro, fidget…","dur":5.5},
- {"t":19.5,"ev":[3,13,1,0]},{"t":19.55,"ev":[3,13,0,0]},{"t":19.8,"ev":[3,4,1,0]},{"t":19.85,"ev":[3,4,0,0]},
- {"t":19.5,"caption":"DIRTY!  one press","sub":"a dirty style, a dirty sound, a new line: filth, zap, sidechain pump","dur":6.5},
- {"t":23.0,"ev":[4,0,0,25]},{"t":24.5,"ev":[3,3,1,0]},{"t":25.6,"ev":[3,3,0,0]},
- {"t":26.5,"ev":[3,15,1,0]},{"t":26.55,"ev":[3,15,0,0]},
- {"t":26.5,"caption":"16 pads = the 16 steps","sub":"tap on / off  ·  SHIFT + tap: accent  ·  slide, tie, ratchets, chance, micro","dur":7},
- {"t":27.5,"ev":[1,3,1,0.8]},{"t":27.6,"ev":[1,3,0,0]},{"t":28.5,"ev":[1,6,1,0.8]},{"t":28.6,"ev":[1,6,0,0]},{"t":29.5,"ev":[1,6,1,0.8]},{"t":29.6,"ev":[1,6,0,0]},
- {"t":30.5,"ev":[3,1,1,0]},{"t":30.55,"ev":[3,1,0,0]},{"t":31.5,"ev":[4,0,0,5]},
- {"t":34.0,"ev":[3,10,1,0]},{"t":34.05,"ev":[3,10,0,0]},
- {"t":34.0,"caption":"Keys transpose the line while it plays","sub":"C3 = as written  ·  REC: the keys write steps","dur":6},
- {"t":35.0,"ev":[9,51,1,0.8]},{"t":36.5,"ev":[9,51,0,0]},{"t":37.0,"ev":[9,46,1,0.8]},{"t":38.5,"ev":[9,46,0,0]},{"t":39.0,"ev":[9,48,1,0.8]},{"t":39.5,"ev":[9,48,0,0]},
- {"t":40.5,"ev":[3,14,1,0]},{"t":40.55,"ev":[3,14,0,0]},{"t":40.8,"ev":[3,5,1,0]},{"t":40.85,"ev":[3,5,0,0]},{"t":41.0,"ev":[3,5,1,0]},{"t":41.05,"ev":[3,5,0,0]},
- {"t":40.5,"caption":"IN 1: SQUELCH","sub":"your guitar or voice through the acid filter, in time with the line","dur":9},
- {"t":50.0,"ev":[3,10,1,0]},{"t":50.05,"ev":[3,10,0,0]},{"t":50.2,"ev":[3,1,1,0]},{"t":50.25,"ev":[3,1,0,0]},
- {"t":50.0,"caption":"MIDI out, CV / gate, the DAW's tempo, a big stage","sub":"the same engine as the web version and the plug-in","dur":6},
- {"t":56.3,"caption":"DFD ACID ENGINE  ·  free and open source","sub":"github.com/drophlex/DFD-ACID-ENGINE-VIBE  ·  Instagram @polaris.sound.lab","dur":5.5}
-]}
+{
+"seconds": 70,
+"title": "DFD ACID ENGINE",
+"subtitle": "acid & dirty electro bass machine  ·  a Vibe for VIBE FM",
+"accent": "#C1FF3A",
+"bg": "#0A0A0A",
+"footer": "Dark Funk Durcal design  ·  Polaris Sound Lab, Mérida",
+"input": "guitar.wav",
+"input_at": 49.5,
+"steps": [
+{
+"t": 0.3,
+"ev": [
+3,
+23,
+1,
+0
+]
+},
+{
+"t": 0.35,
+"ev": [
+3,
+23,
+0,
+0
+]
+},
+{
+"t": 0.4,
+"ev": [
+4,
+4,
+0,
+-30
+]
+},
+{
+"t": 0.6,
+"caption": "Classic acid: a screaming 303-style line",
+"sub": "resonance on the edge, hard accents, overdrive  ·  press PLAY",
+"dur": 9
+},
+{
+"t": 2.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 2.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 3.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 3.0,
+"ev": [
+4,
+5,
+0,
+3
+]
+},
+{
+"t": 3.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 4.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 4.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 5.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 5.0,
+"ev": [
+4,
+5,
+0,
+3
+]
+},
+{
+"t": 5.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 6.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 6.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 7.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 7.0,
+"ev": [
+4,
+5,
+0,
+3
+]
+},
+{
+"t": 7.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 8.0,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 8.5,
+"ev": [
+4,
+4,
+0,
+4
+]
+},
+{
+"t": 9.6,
+"ev": [
+4,
+6,
+0,
+1
+]
+},
+{
+"t": 9.6,
+"caption": "DATA: the next line  ·  A / B: cutoff and resonance",
+"sub": "the line changes on the spot, always in the scale",
+"dur": 6
+},
+{
+"t": 12.6,
+"ev": [
+4,
+6,
+0,
+1
+]
+},
+{
+"t": 15.6,
+"ev": [
+4,
+0,
+0,
+3
+]
+},
+{
+"t": 15.6,
+"caption": "16 styles",
+"sub": "acid house, acid techno, big beat, rave, braindance, electro, fidget…",
+"dur": 5
+},
+{
+"t": 20.6,
+"ev": [
+3,
+13,
+1,
+0
+]
+},
+{
+"t": 20.6,
+"caption": "DIRTY!  one press",
+"sub": "saw walls, wavefolding, a talking growl, two overdrives, pump",
+"dur": 6.5
+},
+{
+"t": 20.65,
+"ev": [
+3,
+13,
+0,
+0
+]
+},
+{
+"t": 20.9,
+"ev": [
+3,
+4,
+1,
+0
+]
+},
+{
+"t": 20.95,
+"ev": [
+3,
+4,
+0,
+0
+]
+},
+{
+"t": 23.5,
+"ev": [
+4,
+1,
+0,
+4
+]
+},
+{
+"t": 23.85,
+"ev": [
+4,
+1,
+0,
+4
+]
+},
+{
+"t": 24.2,
+"ev": [
+4,
+1,
+0,
+4
+]
+},
+{
+"t": 24.55,
+"ev": [
+4,
+1,
+0,
+4
+]
+},
+{
+"t": 24.9,
+"ev": [
+4,
+1,
+0,
+4
+]
+},
+{
+"t": 27.2,
+"caption": "11 filthy electro sounds  ·  DIRTY>",
+"sub": "ROTTEN SAW · TEUTON GRIND · TALKING FILTH · ZAP CANNON…",
+"dur": 8
+},
+{
+"t": 27.2,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 27.23,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 27.26,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 27.29,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 27.32,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 27.35,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 27.38,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 27.41,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 28.5,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 28.55,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 29.0,
+"ev": [
+4,
+2,
+0,
+-5
+]
+},
+{
+"t": 29.4,
+"ev": [
+4,
+2,
+0,
+-5
+]
+},
+{
+"t": 29.8,
+"ev": [
+4,
+2,
+0,
+-5
+]
+},
+{
+"t": 30.2,
+"ev": [
+4,
+2,
+0,
+5
+]
+},
+{
+"t": 30.6,
+"ev": [
+4,
+2,
+0,
+5
+]
+},
+{
+"t": 31.0,
+"ev": [
+4,
+2,
+0,
+5
+]
+},
+{
+"t": 31.5,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 31.55,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 33.4,
+"ev": [
+3,
+3,
+1,
+0
+]
+},
+{
+"t": 34.3,
+"ev": [
+3,
+3,
+0,
+0
+]
+},
+{
+"t": 35.0,
+"ev": [
+3,
+15,
+1,
+0
+]
+},
+{
+"t": 35.0,
+"caption": "16 pads = the 16 steps",
+"sub": "tap on / off  ·  SHIFT + tap: accent  ·  slide, tie, ratchets, chance, micro",
+"dur": 7
+},
+{
+"t": 35.05,
+"ev": [
+3,
+15,
+0,
+0
+]
+},
+{
+"t": 36.0,
+"ev": [
+1,
+3,
+1,
+0.8
+]
+},
+{
+"t": 36.1,
+"ev": [
+1,
+3,
+0,
+0
+]
+},
+{
+"t": 37.0,
+"ev": [
+1,
+6,
+1,
+0.8
+]
+},
+{
+"t": 37.1,
+"ev": [
+1,
+6,
+0,
+0
+]
+},
+{
+"t": 38.0,
+"ev": [
+1,
+6,
+1,
+0.8
+]
+},
+{
+"t": 38.1,
+"ev": [
+1,
+6,
+0,
+0
+]
+},
+{
+"t": 39.0,
+"ev": [
+3,
+1,
+1,
+0
+]
+},
+{
+"t": 39.05,
+"ev": [
+3,
+1,
+0,
+0
+]
+},
+{
+"t": 40.0,
+"ev": [
+4,
+0,
+0,
+5
+]
+},
+{
+"t": 42.5,
+"ev": [
+3,
+10,
+1,
+0
+]
+},
+{
+"t": 42.5,
+"caption": "Keys transpose the line while it plays",
+"sub": "C3 = as written  ·  REC: the keys write steps",
+"dur": 6
+},
+{
+"t": 42.55,
+"ev": [
+3,
+10,
+0,
+0
+]
+},
+{
+"t": 43.5,
+"ev": [
+9,
+51,
+1,
+0.8
+]
+},
+{
+"t": 45.0,
+"ev": [
+9,
+51,
+0,
+0
+]
+},
+{
+"t": 45.5,
+"ev": [
+9,
+46,
+1,
+0.8
+]
+},
+{
+"t": 47.0,
+"ev": [
+9,
+46,
+0,
+0
+]
+},
+{
+"t": 47.5,
+"ev": [
+9,
+48,
+1,
+0.8
+]
+},
+{
+"t": 48.0,
+"ev": [
+9,
+48,
+0,
+0
+]
+},
+{
+"t": 49.0,
+"ev": [
+3,
+14,
+1,
+0
+]
+},
+{
+"t": 49.0,
+"caption": "IN 1: SQUELCH",
+"sub": "your guitar or voice through the acid filter, in time with the line",
+"dur": 9
+},
+{
+"t": 49.05,
+"ev": [
+3,
+14,
+0,
+0
+]
+},
+{
+"t": 49.3,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 49.35,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 49.5,
+"ev": [
+3,
+5,
+1,
+0
+]
+},
+{
+"t": 49.55,
+"ev": [
+3,
+5,
+0,
+0
+]
+},
+{
+"t": 58.5,
+"ev": [
+3,
+10,
+1,
+0
+]
+},
+{
+"t": 58.5,
+"caption": "MIDI out, CV / gate, the DAW's tempo, a big stage",
+"sub": "the same engine as the web version and the plug-in",
+"dur": 6
+},
+{
+"t": 58.55,
+"ev": [
+3,
+10,
+0,
+0
+]
+},
+{
+"t": 58.7,
+"ev": [
+3,
+1,
+1,
+0
+]
+},
+{
+"t": 58.75,
+"ev": [
+3,
+1,
+0,
+0
+]
+},
+{
+"t": 64.8,
+"caption": "DFD ACID ENGINE  ·  free and open source",
+"sub": "github.com/drophlex/DFD-ACID-ENGINE-VIBE  ·  Instagram @polaris.sound.lab",
+"dur": 5.5
+}
+]
+}
