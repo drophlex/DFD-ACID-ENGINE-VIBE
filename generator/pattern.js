@@ -90,7 +90,7 @@ export const PRESETS = [
   {name: 'POLARIS / GLASS TEETH',   mode: 'rave', root: 38, scale: 'phrygian',  bpm: 158, seed: 16044, snd: {cutoff: 890, res: .88, envmod: .5, decay: .25, drive: .51, crush_on: 1, crush_mix: .3}},
   {name: 'DFD / REACTION 04',       mode: 'bigbeat',  root: 41, scale: 'dorian',    bpm: 146, seed: 31471, snd: {cutoff: 720, res: .68, envmod: .75, decay: .5, drive: .73, drive2: .35}},
   {name: 'DARK FUNK / VIRUS',       mode: 'braindance', root: 33, scale: 'chromatic', bpm: 172, seed: 46898, snd: {cutoff: 520, res: .91, envmod: .7, decay: .3, drive: .82, ring_on: 1, ring_mix: .25}},
-  {name: 'MÉRIDA / SUBSYSTEM',      mode: 'hypnotic', root: 29, scale: 'minor',     bpm: 124, seed: 62325, snd: {cutoff: 320, res: .73, envmod: .45, decay: .8, sub: .45, rev_on: 1, rev_mix: .22}},
+  {name: 'YUCATÁN / SUBSYSTEM',      mode: 'hypnotic', root: 29, scale: 'minor',     bpm: 124, seed: 62325, snd: {cutoff: 320, res: .73, envmod: .45, decay: .8, sub: .45, rev_on: 1, rev_mix: .22}},
   {name: 'POLARIS / STRANGE LOOP',  mode: 'techno',   root: 36, scale: 'dorian',    bpm: 138, seed: 77752, snd: {cutoff: 610, res: .84, envmod: .55, decay: .6, mod_on: 1, mod_type: 2, mod_mix: .4}},
   {name: 'DFD / HUESO NEGRO',       mode: 'filter',   root: 31, scale: 'blues',     bpm: 112, seed: 9031,  snd: {cutoff: 380, res: .66, envmod: .7, decay: .35, wave: 1, pw: .35, drive: .3}},
   {name: 'POLARIS / CENOTE',        mode: 'hypnotic', root: 34, scale: 'harmonic',  bpm: 120, seed: 4402,  snd: {cutoff: 280, res: .8, envmod: .4, decay: 1.2, rev_on: 1, rev_mix: .3, rev_size: .85, dly_mix: .3}},

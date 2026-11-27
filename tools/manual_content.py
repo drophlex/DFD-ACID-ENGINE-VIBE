@@ -13,7 +13,7 @@ def build(T, shot, table):
 <div><h1 style="font-size:52pt">DFD ACID ENGINE</h1><div class="tag">{T('acid and dirty electro bass machine for VIBE FM', 'máquina de bajos acid y dirty electro para VIBE FM')}</div>
 <div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.2</div></div>
 {shot('stage')}
-<div class="credit"><b>DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB</b><br>Mérida, Yucatán, México<br>
+<div class="credit"><b>DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB</b><br>Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
 {T('Free and open source (GPL-3.0). If it makes your tracks better, a donation keeps the lab running.', 'Gratis y de código abierto (GPL-3.0). Si mejora tus tracks, un donativo mantiene vivo el laboratorio.')}<br><br>
 <a class="donate" href="{DON}">♥ {T('DONATE', 'DONAR')} · PayPal drophlex@gmail.com</a></div>'''))
