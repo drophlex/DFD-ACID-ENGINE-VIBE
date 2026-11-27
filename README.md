@@ -7,7 +7,9 @@
 ![The stage: piano roll, styles, XY pad](docs/images/stage.png)
 
 **DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB · MÉRIDA, YUCATÁN, MÉXICO**
-Instagram [@polaris.sound.lab](https://www.instagram.com/polaris.sound.lab/) · YouTube [@PolarisSoundLab](https://www.youtube.com/@PolarisSoundLab)
+Instagram [@polaris.sound.lab](https://www.instagram.com/polaris.sound.lab/) · YouTube [PolarisSoundLab](https://www.youtube.com/PolarisSoundLab)
+
+[▶ **60-second video**](docs/video/DFD-ACID-ENGINE-VIBE-demo.mp4) · [⤓ **Download**](https://github.com/drophlex/DFD-ACID-ENGINE-VIBE/releases/latest) · [📘 **Manual EN**](manual/DFD-ACID-ENGINE-Vibe-Manual-EN.pdf) · [**ES**](manual/DFD-ACID-ENGINE-Vibe-Manual-ES.pdf)
 
 [![Donate with PayPal](https://img.shields.io/badge/Donate-PayPal-FF6A1A?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?business=drophlex%40gmail.com&currency_code=MXN)
 
@@ -25,9 +27,9 @@ It's free and open source (GPL-3.0). If it makes your tracks better, a donation 
 
 | VIBE feature | in DFD ACID ENGINE |
 |---|---|
-| **480 × 320 screen** | 6 pages (SOUND · VOICE · DIRTY · GEN · FX · SEQ), the line drawn as a piano roll, 8 values a page |
+| **480 × 320 screen** | 6 pages (GEN · SOUND · VOICE · DIRTY · FX · SEQ), the line drawn as a piano roll, 8 values a page |
 | **16 pads** | the steps: tap to switch on or off, SHIFT + tap for an accent; they light up with the line and the playhead |
-| **4 knobs + A / B** | the page's values; A / B are always cutoff and resonance |
+| **4 knobs + A / B / DATA** | the page's values; A / B are always cutoff and resonance; DATA steps through the lines |
 | **Audio input (IN 1)** | **SIDECHAIN** lets your kick duck the acid. **SQUELCH** plays your voice or guitar through the acid filter, in time with the line. **BOTH** does both |
 | **MIDI out** | every note, sample-exact, with slide as legato plus CC 102/103 (slide and accent) and MIDI clock |
 | **CV / Gate** | note (1 V/oct) and gate out for your modular |
@@ -45,10 +47,10 @@ It's free and open source (GPL-3.0). If it makes your tracks better, a donation 
 | **Encoders 1–4** | the four values shown. SHIFT + encoder changes the second row |
 | **A / B** | cutoff / resonance (SHIFT: volume / tempo) |
 | **F1–F6** | the page's actions, shown on the screen (GEN, MUTATE, PRESET, DIRTY!, PUMP …) |
-| **K1–K6, ◀ ▶** | the six pages |
+| **K1–K6, ◀ ▶** | GEN · SOUND · VOICE · DIRTY · FX · SEQ (GEN, the start page, on K1) |
+| **DATA · ENTER** | the next line · a new line (SEQ: the step on / off) · ENTER held: FOCUS |
 | **PLAY / STOP** | run and stop (the DAW leads when it plays). SHIFT + STOP sets the transpose back to 0 |
 | **HOME** | what every control does · **MENU**: credits and donate · **RETURN**: the GEN page |
-| **DATA + ENTER** | every control on the screen (FOCUS) |
 
 The full manual is in [`manual/`](manual/), in English and Spanish.
 
@@ -78,6 +80,7 @@ Built with the VIBE FM SDK (Apache-2.0, © Sven Trogus). All sound is synthesize
 - **DIRTY LAB:** filth, zap, pump con sidechain, crush, ring y stutter. **DIRTY!** te da todo de un golpe.
 - **Entrada de audio:** con **SIDECHAIN** tu bombo agacha el acid; con **SQUELCH** tu voz o guitarra pasa por el filtro acid, a tiempo.
 - **MIDI out** exacto, **CV / Gate**, sincronía con el DAW, **Stage** grande con piano roll, estilos y pad XY, y **Editor** con todo automatizable.
+- **DATA** = la siguiente línea, **ENTER** = una nueva, **GEN** es la primera página (K1).
 - **Pads** = los pasos. **Teclas** = transponer (tocando) o tocar (parado). **HOME** = ayuda. **MENU** = créditos y donativo.
 
 El manual completo en español está en [`manual/`](manual/).

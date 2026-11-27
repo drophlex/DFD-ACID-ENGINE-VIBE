@@ -1,6 +1,11 @@
-{"what": "Acid and dirty electro bass machine as a native Vibe: one squelching voice, a 16-64 step sequencer and a generator with 16 styles, 32 variations each. DIRTY LAB with filth, pump and zap. Your kick ducks it, your voice squelches through it. MIDI and CV out, DAW sync, a big stage.",
+{
+ "what": "Acid and dirty electro bass machine as a native Vibe: one squelching voice, a 16-64 step sequencer and a generator with 16 styles, 32 variations each. DIRTY LAB with filth, pump and zap. Your kick ducks it, your voice squelches through it. MIDI and CV out, DAW sync, a big stage.",
  "author": "Polaris Sound Lab",
- "kinds": ["synth"],
+ "kinds": [
+  "synth"
+ ],
  "cheat": "https://github.com/drophlex/DFD-ACID-ENGINE-VIBE/blob/main/manual/DFD-ACID-ENGINE-Vibe-Manual-EN.pdf",
  "image": "docs/images/fmhub-card.png",
- "color": "#C1FF3A"}
+ "color": "#C1FF3A",
+ "video": "https://github.com/drophlex/DFD-ACID-ENGINE-VIBE/raw/main/docs/video/DFD-ACID-ENGINE-VIBE-demo.mp4"
+}

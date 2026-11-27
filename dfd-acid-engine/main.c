@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later
  * DFD ACID ENGINE – a native Vibe for VIBE FM (VIBE FM SDK 27). DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB ·
- * MÉRIDA, YUCATÁN, MÉXICO. Instagram @polaris.sound.lab · YouTube @PolarisSoundLab · donate: PayPal drophlex@gmail.com
+ * MÉRIDA, YUCATÁN, MÉXICO. Instagram @polaris.sound.lab · YouTube PolarisSoundLab · donate: PayPal drophlex@gmail.com
  *
  * One acid / dirty electro bass voice and its 16-step (up to 64) sequencer – the engine of the web version and the VST3 / AU
  * plug-in (engine/dfd_acid.h, unchanged) – and its pattern generator: 16 styles, 4 scales, 32 variations each, 19 sounds,
@@ -28,7 +28,7 @@ char *strcpy(char *d, const char *s);
 
 VIBE_PARALLEL_AUDIO
 
-#define VERSION "1.0"
+#define VERSION "1.1"
 #define MAXLEN 64
 #define C_BG 0x0A0A0A
 #define C_PANEL 0x161616
@@ -273,15 +273,15 @@ static int load_saved(void)
 }
 
 /* ---------------------------------------------------------------------------------------------- pages */
-enum { PG_SOUND, PG_VOICE, PG_DIRTY, PG_GEN, PG_FX, PG_SEQ };
-static const char *const PG_NAME[6] = { "SOUND", "VOICE", "DIRTY", "GEN", "FX", "SEQ" };
-static const uint32_t PG_COL[6] = { C_LIME, C_CYAN, C_HAZ, C_ORANGE, 0xB07CFF, 0xFFFFFF };
+enum { PG_GEN, PG_SOUND, PG_VOICE, PG_DIRTY, PG_FX, PG_SEQ };   /* (1.1: GEN first – the start page is K1) */
+static const char *const PG_NAME[6] = { "GEN", "SOUND", "VOICE", "DIRTY", "FX", "SEQ" };
+static const uint32_t PG_COL[6] = { C_ORANGE, C_LIME, C_CYAN, C_HAZ, 0xB07CFF, 0xFFFFFF };
 /* the knobs of each page: row 1 (encoders 1-4), row 2 (SHIFT + encoders 1-4); -1 = a SEQ step value */
 static const int KNOB[6][8] = {
+  { X_STYLE, X_SCALE, X_ROOT, X_VAR, A_BPM, A_SWING, A_MORPH, A_HUMAN },
   { A_CUTOFF, A_RES, A_ENVMOD, A_DECAY, A_ACCENT, A_GLIDE, A_DRIVE, A_DRIVE2 },
   { A_WAVE, A_PW, A_SUB, A_NOISE, A_DETUNE, A_VCADECAY, A_TUNE, A_TONE },
   { A_FOLD, A_PDROP, A_PDEC, A_PUMP, A_CRUSH_BITS, A_CRUSH_MIX, A_RING_FREQ, A_RING_MIX },
-  { X_STYLE, X_SCALE, X_ROOT, X_VAR, A_BPM, A_SWING, A_MORPH, A_HUMAN },
   { A_DLY_MIX, A_DLY_FB, A_DLY_TIME, A_REV_MIX, A_MOD_MIX, A_MOD_RATE, X_INAMT, A_VOLUME },
   { -1, -2, -3, -4, -5, -6, -7, X_LEN },
 };
@@ -289,10 +289,10 @@ static const char *const SEQ_NAME[7] = { "NOTE", "GATE", "VELOCITY", "RATCHET", 
 static const uint8_t CONDS[16] = { 0, 1, 2, 3, 4, 16, 24, 17, 25, 33, 18, 26, 34, 42, 22, 78 };
 static const char *const COND_NAME[16] = { "ALWAYS", "FILL", "!FILL", "1ST", "!1ST", "1:2", "2:2", "1:3", "2:3", "3:3", "1:4", "2:4", "3:4", "4:4", "1:8", "8:8" };
 static const char *const SOFT[6][6] = {
+  { "GEN", "MUTATE", "LOCK N", "LOCK R", "MAKE B", "PRESET" },
   { "VOICE", "SAW/SQ", "SOUND<", "SOUND>", "QUALITY", "FILL" },
   { "VOICE", "OCT -", "OCT +", "MUTE", "KEYS", "MIDI" },
   { "PUMP", "CRUSH", "RING", "STUTTER", "DIRTY!", "DIRTY>" },
-  { "GEN", "MUTATE", "LOCK N", "LOCK R", "MAKE B", "PRESET" },
   { "DELAY", "REVERB", "MOD", "DYN", "COMP", "INPUT" },
   { "ACCENT", "SLIDE", "TIE", "A / B", "PAGE", "REST" },
 };
@@ -439,7 +439,7 @@ void vibe_on_init(float sample_rate)
   vibe_tempo_set(PL[A_BPM].def);
   vibe_clock_out(1);
   vibe_stage(STAGE, 960, 540, C_BG, 0);
-  vf_clicks(1);
+  vf_mode(VF_ON_HOLD); vf_clicks(1);   /* (1.1: DATA turns the variation – the pattern, as on every Vibe; ENTER held = FOCUS) */
   for (int j = 0; j < ACID_NSKEY; j++) SK[j] = pid(ACID_SKEY[j]);
   if (!load_saved()) { apply_sound(0); last_style_sound = 0; load_preset(0); page = PG_GEN; }   /* it plays at once: NIGHT SIGNAL */
   push_pattern();
@@ -491,6 +491,8 @@ void vibe_on_event(const vibe_event *e)
   case VIBE_EV_ENCODER:
     if (e->id <= VE_4) knob(e->id, e->value);
     else if (e->id == VE_A) { if (shift) setp(A_VOLUME, getp(A_VOLUME) + e->value * 0.5f); else setp(A_CUTOFF, getp(A_CUTOFF) * vd_exp2(e->value / 24.0f)); }
+    else if (e->id == VE_DATA) { static float dacc; dacc += e->value; int d = (int)dacc; dacc -= (float)d;
+      if (d) { setp(X_VAR, (float)((((int)getp(X_VAR) - 1 + d) % ACID_NSEED + ACID_NSEED) % ACID_NSEED + 1)); generate(); } }
     else if (e->id == VE_B) { if (shift) { if (!a_host) setp(A_BPM, getp(A_BPM) + e->value); } else setp(A_RES, getp(A_RES) + e->value * 0.01f); }
     break;
   case VIBE_EV_BUTTON:
@@ -506,6 +508,7 @@ void vibe_on_event(const vibe_event *e)
     else if (e->id == VB_HOME) help = 1;
     else if (e->id == VB_MENU) about = 1;
     else if (e->id == VB_RETURN) { page = PG_GEN; rec = 0; }
+    else if (e->id == VB_ENTER || e->id == VB_DATA_PUSH) { if (page == PG_SEQ) { ED[edit_ab][sel].flags ^= AS_ON; changed(); } else { setp(X_VAR, (float)(1 + rnd() % ACID_NSEED)); generate(); } }
     else if (e->id == VB_OCT_DOWN) { int o = vibe_keys_octave_get(); if (o > 0) vibe_keys_octave(o - 1); }
     else if (e->id == VB_OCT_UP) { int o = vibe_keys_octave_get(); if (o < 7) vibe_keys_octave(o + 1); }
     break;
@@ -678,7 +681,7 @@ static const char *const HELP_ROWS[] = {
   "PADS", "steps on / off", "SHIFT + PAD", "accent", "KEYS", "transpose / play", "ENC 1-4", "the values shown",
   "SHIFT + ENC", "the second row", "ENC A / B", "cutoff / resonance", "SHIFT + A / B", "volume / tempo",
   "F1-F6", "the page's actions", "K1-K6  < >", "the six pages", "PLAY / STOP", "run (DAW leads)",
-  "REC", "step input (keys)", "SHIFT + STOP", "transpose to 0", "MENU", "credits, donate", "RETURN", "the GEN page" };
+  "REC", "step input (keys)", "DATA", "the next line", "ENTER", "a new line (GEN)", "SHIFT + STOP", "transpose to 0", "MENU", "credits, donate", "RETURN", "the GEN page" };
 /* the display's fonts have no accented capitals: É, Á drawn as E, A with an accent on top (the credit stays exact) */
 static void text_es(const char *u, int x, int y, int font, uint32_t c, int align)
 {
@@ -707,7 +710,7 @@ static void draw_about(void)
   vg_text("DARK FUNK DURCAL DESIGN", 240, 96, VG_MED, C_TXT, VG_CENTER);
   vg_text("DESARROLLADO EN POLARIS SOUND LAB", 240, 118, VG_MED, C_TXT, VG_CENTER);
   text_es("M\xC3\x89RIDA, YUCAT\xC3\x81N, M\xC3\x89XICO", 240, 142, VG_MED, C_TXT, VG_CENTER);
-  vg_text("Instagram @polaris.sound.lab  -  YouTube @PolarisSoundLab", 240, 176, VG_SMALL, C_CYAN, VG_CENTER);
+  vg_text("Instagram @polaris.sound.lab  -  YouTube PolarisSoundLab", 240, 176, VG_SMALL, C_CYAN, VG_CENTER);
   vg_round(90, 206, 300, 44, 8, C_ORANGE);
   vg_text("DONATE  -  PayPal: drophlex@gmail.com", 240, 220, VG_BOLD, C_BG, VG_CENTER);
   vg_text("Free and open source (GPL-3.0): github.com/drophlex/DFD-ACID-ENGINE", 240, 266, VG_SMALL, C_DIM, VG_CENTER);
@@ -838,7 +841,7 @@ void vibe_on_stage(uint16_t *fb, int w, int h)
     vg_round(x, 450, 140, 44, 8, lit ? c : C_PANEL); vg_frame(x, 450, 140, 44, 2, c);
     vg_text(SBTN[k], x + 70, 460, VG_MED | VG_X2, lit ? C_BG : c, VG_CENTER);
   }
-  vg_text("Instagram @polaris.sound.lab  \xC2\xB7  YouTube @PolarisSoundLab  \xC2\xB7  DONATE: PayPal drophlex@gmail.com  \xC2\xB7  free & open source (GPL-3.0)", 480, 512, VG_SMALL, C_DIM, VG_CENTER);
+  vg_text("Instagram @polaris.sound.lab  \xC2\xB7  YouTube PolarisSoundLab  \xC2\xB7  DONATE: PayPal drophlex@gmail.com  \xC2\xB7  free & open source (GPL-3.0)", 480, 512, VG_SMALL, C_DIM, VG_CENTER);
 }
 static void stage_event(const vibe_event *e)
 {
