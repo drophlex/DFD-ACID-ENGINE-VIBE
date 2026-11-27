@@ -1,6 +1,13 @@
-**DFD ACID ENGINE 1.1 · a native Vibe for VIBE FM.** An acid and dirty electro bass machine with a pattern generator.
+**DFD ACID ENGINE 1.2 · a native Vibe for VIBE FM.** An acid and dirty electro bass machine with a pattern generator.
 
-**New in 1.1:** GEN is the first page (K1, the start page); DATA steps through the lines and ENTER writes a new one – the same gestures as every Vibe; a 60-second video; the manual rewritten in English and Spanish.
+**New in 1.2 – the sound:**
+- The acid filter keeps its scream when you drive it: the drive now saturates the input on its own and the resonance loop keeps its headroom (before, a hard-driven line went dull). ACID HOUSE / ACID TECHNO are rebuilt as the classic early-90s squelch – resonance on the edge, hard accents, overdrive after the filter.
+- DIRTY LAB: 11 sounds of heavy late-2000s electro – detuned saw walls, wavefolding, two overdrives, crush, sidechain pump. New: TALKING FILTH, BROKEN SPEAKER, ACID FILTH.
+- GROWL and VOWEL: a formant filter that makes the bass talk, opened by the envelope and the accent. WIDTH: mono-safe stereo.
+- The DIRTY page: FILTH · GROWL · VOWEL · PUMP (SHIFT: pitch drop · crush bits · crush mix · width); SOUND and DIRTY name the current sound. 2 new factory patterns (14).
+- A new 70-second video. All sound design is original: no samples, no copied riffs.
+
+**In 1.1:** GEN is the first page (K1, the start page); DATA steps through the lines and ENTER writes a new one – the same gestures as every Vibe; a 60-second video; the manual rewritten in English and Spanish.
 
 - `dfd-acid-engine.zip`: drop it onto the VIBE FM VST window.
 - `dfd-acid-engine.wasm`: drop it onto the device in the VIBE FM Playground.

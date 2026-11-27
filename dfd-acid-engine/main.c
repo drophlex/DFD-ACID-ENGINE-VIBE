@@ -28,7 +28,7 @@ char *strcpy(char *d, const char *s);
 
 VIBE_PARALLEL_AUDIO
 
-#define VERSION "1.1"
+#define VERSION "1.2"
 #define MAXLEN 64
 #define C_BG 0x0A0A0A
 #define C_PANEL 0x161616
@@ -65,7 +65,7 @@ static const char *grp(int i)
   if (i <= A_NOISE || i == A_VOICE || i == A_DETUNE || i == A_TUNE) return "SOUND \xC2\xB7 VOICE";
   if (i <= A_GLIDE) return "SOUND \xC2\xB7 FILTER";
   if (i <= A_VCADECAY) return "SOUND \xC2\xB7 DRIVE";
-  if (i == A_PDROP || i == A_PDEC || i == A_FOLD || i == A_PUMP_ON || i == A_PUMP) return "DIRTY \xC2\xB7 FILTH & PUMP";
+  if (i == A_PDROP || i == A_PDEC || i == A_FOLD || i == A_PUMP_ON || i == A_PUMP || i == A_GROWL || i == A_VOWEL || i == A_WIDTH) return "DIRTY \xC2\xB7 FILTH & PUMP";
   if (i <= A_RING_MIX) return "DIRTY \xC2\xB7 CRUSH & RING";
   if (i <= A_STUT_LEN) return "DIRTY \xC2\xB7 FILTH & PUMP";
   if (i <= A_MOD_MIX) return "FX \xC2\xB7 MOVEMENT";
@@ -232,7 +232,7 @@ static void load_preset(int k)
 {
   const acid_preset_t *p = &ACID_PRE[k];
   for (int i = 0; i < A_COUNT; i++) if (i != A_BPM && i != A_QUALITY && i != A_VOLUME && i != A_AUDIO && i != A_MORPH && i != A_SWING) setp(i, PL[i].def);
-  for (int j = 0; j < 12 && p->keys[j]; j++) { int i = pid(p->keys[j]); if (i >= 0) setp(i, p->vals[j]); }
+  for (int j = 0; j < 24 && p->keys[j]; j++) { int i = pid(p->keys[j]); if (i >= 0) setp(i, p->vals[j]); }
   if (!a_host) setp(A_BPM, p->bpm);
   setp(X_STYLE, p->style); last_style_sound = p->style;
   for (int i = 0; i < 16; i++) step_from(&ED[0][i], p->pat[i], ACID_ROOT);
@@ -280,8 +280,8 @@ static const uint32_t PG_COL[6] = { C_ORANGE, C_LIME, C_CYAN, C_HAZ, 0xB07CFF, 0
 static const int KNOB[6][8] = {
   { X_STYLE, X_SCALE, X_ROOT, X_VAR, A_BPM, A_SWING, A_MORPH, A_HUMAN },
   { A_CUTOFF, A_RES, A_ENVMOD, A_DECAY, A_ACCENT, A_GLIDE, A_DRIVE, A_DRIVE2 },
-  { A_WAVE, A_PW, A_SUB, A_NOISE, A_DETUNE, A_VCADECAY, A_TUNE, A_TONE },
-  { A_FOLD, A_PDROP, A_PDEC, A_PUMP, A_CRUSH_BITS, A_CRUSH_MIX, A_RING_FREQ, A_RING_MIX },
+  { A_WAVE, A_PW, A_SUB, A_NOISE, A_DETUNE, A_VCADECAY, A_PDEC, A_TONE },
+  { A_FOLD, A_GROWL, A_VOWEL, A_PUMP, A_PDROP, A_CRUSH_BITS, A_CRUSH_MIX, A_WIDTH },
   { A_DLY_MIX, A_DLY_FB, A_DLY_TIME, A_REV_MIX, A_MOD_MIX, A_MOD_RATE, X_INAMT, A_VOLUME },
   { -1, -2, -3, -4, -5, -6, -7, X_LEN },
 };
@@ -433,6 +433,9 @@ void vibe_on_init(float sample_rate)
   vibe_editor_curve("GENERATOR", crv_steps);
   vibe_param_help(A_FOLD, "Filth: a wavefolder after the filter - the dirty electro growl");
   vibe_param_help(A_PUMP, "How deep the sidechain pump ducks on every beat");
+  vibe_param_help(A_GROWL, "Growl: a formant filter that makes the bass talk, opened by the envelope and the accent");
+  vibe_param_help(A_VOWEL, "The growl's vowel at rest: u - o - a - e - i");
+  vibe_param_help(A_WIDTH, "Stereo width for the saw walls; folds back to mono cleanly");
   vibe_param_help(X_INMODE, "IN 1: SIDECHAIN = your kick ducks the acid; SQUELCH = your signal through the acid filter, in time");
   vibe_param_help(A_PDROP, "Each note starts this many semitones high and falls: the zap");
   vibe_editor_button("GENERATOR", "GEN", 1); vibe_editor_button("GENERATOR", "MUTATE", 2); vibe_editor_button("FILTH & PUMP", "DIRTY!", 3);
@@ -667,8 +670,13 @@ static void draw_header(void)
   }
   char b[48], t[16];
   int sty = (int)getp(X_STYLE);
-  strcpy(b, preset_idx >= 0 ? ACID_PRE[preset_idx].name : ACID_STY_NAME[sty]);
-  vg_text(b, 12, 42, VG_MED, sty >= ACID_NSTY_MAIN ? C_HAZ : C_TXT, VG_LEFT);
+  if ((page == PG_SOUND || page == PG_DIRTY) && sound_idx >= 0 && sound_idx < ACID_NSND) {   /* (1.2) the sound pages name the sound */
+    strcpy(b, "SOUND  "); strcpy(b + strlen(b), ACID_SND[sound_idx].name);
+    vg_text(b, 12, 42, VG_MED, sound_idx >= ACID_NSTY_MAIN ? C_HAZ : C_LIME, VG_LEFT);
+  } else {
+    strcpy(b, preset_idx >= 0 ? ACID_PRE[preset_idx].name : ACID_STY_NAME[sty]);
+    vg_text(b, 12, 42, VG_MED, sty >= ACID_NSTY_MAIN ? C_HAZ : C_TXT, VG_LEFT);
+  }
   vg_ftoa(a_host ? a_bpm : getp(A_BPM), 1, t); strcpy(b, t); strcpy(b + strlen(b), a_host ? " BPM DAW" : " BPM");
   vg_text(b, 300, 42, VG_MED, a_host ? C_CYAN : C_TXT, VG_RIGHT);
   strcpy(b, edit_ab ? "B" : "A"); vg_text(b, 318, 42, VG_MED, edit_ab ? C_ORANGE : C_LIME, VG_LEFT);

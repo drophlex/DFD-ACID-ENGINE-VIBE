@@ -20,7 +20,8 @@ It's free and open source (GPL-3.0). If it makes your tracks better, a donation 
 - **GEN:** 16 styles × 4 scales × 32 variations, plus 12 factory patterns. Turning a knob gives you a new line instantly. The styles are acid house, acid techno, filter house, big beat, rave, braindance, electro, hypnotic, dirty house, fidget, and the DIRTY LAB's octave pump, zap bounce, grind 16ths, call & response, stab gate and drop ride. Each style recreates a genre's technique (its rhythm grid, note palette, and accent and slide habits); none of them copies a riff.
 - **MUTATE, LOCK NOTES, LOCK RHYTHM and MAKE B:** vary a line without losing it, then morph between A and B.
 - **The DIRTY LAB:** filth (a wavefolder), pitch zap, a sidechain pump locked to the beat, crush, ring and stutter. **DIRTY!** gives you a dirty style, a dirty sound and a new line with one press.
-- **19 sounds:** each style has its own sound, plus the DIRTY LAB's ROTTEN SAW, TEUTON GRIND, ZAP CANNON, OCTAVE MONSTER, 8-BIT BRUISER, SQUEAL PIG, BASS SLAB, GUTTER STAB and RAVE SIREN.
+- **21 sounds:** each style has its own sound – ACID HOUSE and ACID TECHNO are the screaming early-90s squelch, resonance on the edge and pushed through overdrive – plus the DIRTY LAB's heavy late-2000s electro: ROTTEN SAW, TEUTON GRIND, TALKING FILTH, ZAP CANNON, OCTAVE MONSTER, BROKEN SPEAKER, SQUEAL PIG, ACID FILTH, GUTTER STAB, BASS SLAB and RAVE SIREN. All original synthesis: no samples, no copied riffs.
+- **GROWL & WIDTH (1.2):** a formant filter that makes the bass talk (u-o-a-e-i, opened by the envelope and the accent) and a mono-safe stereo width for the saw walls.
 - **The engine of the web version and the plug-in, unchanged:** a 4-pole ladder with drive, accent and slide, 1×/2×/4× oversampling, crush, ring, stutter, dynamic filter, chorus/flanger/phaser, compressor, delay and reverb.
 
 ## What it uses that the FM-1 can't

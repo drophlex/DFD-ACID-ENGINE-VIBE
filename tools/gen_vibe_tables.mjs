@@ -38,10 +38,10 @@ o += `/* v[k] = the value of ACID_SKEY[k]; bit k of has = the sound sets it (els
 for (const d of sounds) { let has = 0; const v = P.SOUND_KEYS.map((k, i) => { if (d.snd[k] !== undefined) { has |= 1 << i; return d.snd[k]; } return 0; }); o += `  {"${d.name}", {${v.map(fl).join(',')}}, 0x${(has >>> 0).toString(16)}u},\n`; }
 o += '};\n';
 // the factory presets: their own pattern (their own seed and key), sound, tempo
-o += `#define ACID_NPRE ${P.PRESETS.length}\ntypedef struct { const char *name; uint8_t style, bpm; const char *keys[12]; float vals[12]; uint8_t pat[16][8]; } acid_preset_t;\nstatic const acid_preset_t ACID_PRE[ACID_NPRE] = {\n`;
+o += `#define ACID_NPRE ${P.PRESETS.length}\ntypedef struct { const char *name; uint8_t style, bpm; const char *keys[24]; float vals[24]; uint8_t pat[16][8]; } acid_preset_t;\nstatic const acid_preset_t ACID_PRE[ACID_NPRE] = {\n`;
 for (const p of P.PRESETS) {
   const s = P.generate({mode: p.mode, root: p.root, scale: p.scale, length: 16, density: .77, chaos: .43, seed: p.seed});
-  const ks = Object.keys(p.snd).slice(0, 12);
+  const ks = Object.keys(p.snd).slice(0, 24);
   o += `  {"${p.name}", ${STYLES.indexOf(p.mode)}, ${p.bpm}, {${ks.map(k => '"' + k + '"').join(',')}}, {${ks.map(k => fl(+p.snd[k])).join(',')}}, {${s.map(x => '{' + hex(step(x)) + '}').join(',')}}},\n`;
 }
 o += '};\n';

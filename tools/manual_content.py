@@ -11,7 +11,7 @@ def build(T, shot, table):
     P = []
     P.append(('cover', f'''
 <div><h1 style="font-size:52pt">DFD ACID ENGINE</h1><div class="tag">{T('acid and dirty electro bass machine for VIBE FM', 'máquina de bajos acid y dirty electro para VIBE FM')}</div>
-<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.1</div></div>
+<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.2</div></div>
 {shot('stage')}
 <div class="credit"><b>DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB</b><br>Mérida, Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
@@ -51,9 +51,9 @@ Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
 <h2><span class="n">3</span>{T('The pages', 'Las páginas')}</h2>
 {table([T('Page', 'Página'), T('Encoders (SHIFT)', 'Perillas (SHIFT)'), 'F1–F6'], [
  ['GEN', T('style, scale, root, variation (tempo, swing, A/B morph, humanize)', 'estilo, escala, raíz, variación (tempo, swing, morph A/B, humanizar)'), T('GEN · MUTATE · LOCK NOTES · LOCK RHYTHM · MAKE B · PRESET', 'GEN · MUTATE · LOCK N · LOCK R · MAKE B · PRESET')],
- ['SOUND', T('cutoff, resonance, env mod, decay (accent, slide, drive, overdrive)', 'cutoff, resonancia, env mod, decay (acento, slide, drive, overdrive)'), T('VOICE · SAW/SQ · SOUND < > (19) · QUALITY 1×/2×/4× · FILL (held)', 'VOICE · SAW/SQ · SOUND < > (19) · QUALITY · FILL (sostenido)')],
- ['VOICE', T('wave, pulse width, sub, noise (detune, VCA decay, tune, tone)', 'onda, ancho de pulso, sub, ruido (detune, VCA, afinación, tono)'), 'VOICE · OCT − · OCT + · MUTE · KEYS · MIDI'],
- ['DIRTY', T('filth, pitch drop, drop time, pump (crush bits, crush mix, ring freq, ring mix)', 'filth, pitch drop, drop time, pump (crush, ring)'), T('PUMP · CRUSH · RING · STUTTER (held) · DIRTY! · DIRTY >', 'PUMP · CRUSH · RING · STUTTER (sostenido) · DIRTY! · DIRTY >')],
+ ['SOUND', T('cutoff, resonance, env mod, decay (accent, slide, drive, overdrive)', 'cutoff, resonancia, env mod, decay (acento, slide, drive, overdrive)'), T('VOICE · SAW/SQ · SOUND < > (21) · QUALITY 1×/2×/4× · FILL (held)', 'VOICE · SAW/SQ · SOUND < > (21) · QUALITY · FILL (sostenido)')],
+ ['VOICE', T('wave, pulse width, sub, noise (detune, VCA decay, drop time, tone)', 'onda, ancho de pulso, sub, ruido (detune, VCA, caída del pitch, tono)'), 'VOICE · OCT − · OCT + · MUTE · KEYS · MIDI'],
+ ['DIRTY', T('filth, growl, vowel, pump (pitch drop, crush bits, crush mix, width)', 'filth, growl, vocal, pump (pitch drop, crush, ancho estéreo)'), T('PUMP · CRUSH · RING · STUTTER (held) · DIRTY! · DIRTY >', 'PUMP · CRUSH · RING · STUTTER (sostenido) · DIRTY! · DIRTY >')],
  ['FX', T('delay mix, feedback, time, reverb (mod mix, mod rate, input amount, volume)', 'delay, feedback, tiempo, reverb (mod, entrada, volumen)'), T('DELAY · REVERB · MOD (SHIFT: type) · DYN · COMP · INPUT', 'DELAY · REVERB · MOD (SHIFT: tipo) · DYN · COMP · INPUT')],
  ['SEQ', T('note, gate, velocity, ratchet (chance, condition, micro, length)', 'nota, gate, velocidad, ratchet (probabilidad, condición, micro, largo)'), T('ACCENT · SLIDE · TIE · A / B · PAGE · REST (SHIFT: clear)', 'ACCENT · SLIDE · TIE · A / B · PAGE · REST (SHIFT: borrar)')],
 ])}
@@ -64,12 +64,12 @@ Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
 '''))
     P.append(('', f'''
 <h2><span class="n">4</span>{T('Styles, MIDI, the DAW', 'Estilos, MIDI, el DAW')}</h2>
-<p>{T('16 styles × 4 scales × 32 variations, plus 12 factory patterns: acid house, acid techno, filter house, big beat, rave, braindance, electro, hypnotic, dirty house, fidget, and the DIRTY LAB’s octave pump, zap bounce, grind 16ths, call & response, stab gate and drop ride. Each recreates a genre’s technique – its rhythm grid, note palette, accent and slide habits – never a riff.',
- '16 estilos × 4 escalas × 32 variaciones, más 12 patrones de fábrica. Cada uno recrea la técnica de un género – su rejilla rítmica, su paleta de notas, sus acentos y slides – nunca un riff.')}</p>
+<p>{T('16 styles × 4 scales × 32 variations, plus 14 factory patterns: acid house, acid techno, filter house, big beat, rave, braindance, electro, hypnotic, dirty house, fidget, and the DIRTY LAB’s octave pump, zap bounce, grind 16ths, call & response, stab gate and drop ride. Each recreates a genre’s technique – its rhythm grid, note palette, accent and slide habits – never a riff.',
+ '16 estilos × 4 escalas × 32 variaciones, más 14 patrones de fábrica. Cada uno recrea la técnica de un género – su rejilla rítmica, su paleta de notas, sus acentos y slides – nunca un riff.')}</p>
 <p>{T('MIDI out: every note, sample-exact, slide as legato, CC 102 / 103 for slide and accent, and MIDI clock. CV / gate: 1 V/oct and gate. The DAW leads the tempo and the position when it plays. The Editor: 13 cards, every parameter automatable, GEN / MUTATE / DIRTY! buttons and the line as a curve. The stage: a big piano roll, the 16 styles, an XY pad for cutoff × resonance.',
  'MIDI out: cada nota, exacta al sample, slide como legato, CC 102 / 103 para slide y acento, y reloj MIDI. CV / gate: 1 V/oct y gate. El DAW manda el tempo y la posición cuando suena. El Editor: 13 tarjetas, todo automatizable. El stage: un piano roll grande, los 16 estilos, un pad XY para cutoff × resonancia.')}</p>
 {shot('screen-fx', '', half=True)}{shot('screen-about', '', half=True)}
-<div class="tip">{T('New in 1.1: GEN is the first page (K1), DATA steps through the lines and ENTER writes a new one – the same gestures as every Vibe.', 'Nuevo en 1.1: GEN es la primera página (K1), DATA recorre las líneas y ENTER escribe una nueva – los mismos gestos que en todo Vibe.')}</div>
+<div class="tip">{T('New in 1.2: the sound. The acid filter keeps its scream when you drive it hard (the classic early-90s squelch); GROWL – a formant “talking” filter moved by the envelope – plus WIDTH and 11 new filthy electro sounds in the DIRTY LAB, all original. In 1.1: GEN is K1, DATA steps through the lines, ENTER writes a new one.', 'Nuevo en 1.2: el sonido. El filtro acid conserva su grito aunque lo satures (el squelch clásico de principios de los 90); GROWL – un filtro de formantes que “habla”, movido por la envolvente – más WIDTH y 11 sonidos electro sucios nuevos en el DIRTY LAB, todos originales. En 1.1: GEN es K1, DATA recorre las líneas, ENTER escribe una nueva.')}</div>
 <p>{T('Built with the VIBE FM SDK (Apache-2.0, © Sven Trogus). All sound is synthesized; no samples, no artist’s or manufacturer’s material. Web, plug-in and FM-1: https://github.com/drophlex/DFD-ACID-ENGINE', 'Hecho con el VIBE FM SDK. Todo el sonido es sintetizado. Web, plug-in y FM-1: https://github.com/drophlex/DFD-ACID-ENGINE')}</p>
 <p><a class="donate" href="{DON}">♥ {T('DONATE', 'DONAR')} · PayPal drophlex@gmail.com</a></p>
 '''))
