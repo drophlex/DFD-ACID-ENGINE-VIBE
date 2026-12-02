@@ -695,9 +695,9 @@ static void draw_header(void)
 }
 static const char *const HELP_ROWS[] = {
   "PADS", "steps on / off", "SHIFT + PAD", "accent", "KEYS", "transpose / play", "ENC 1-4", "the values shown",
-  "SHIFT + ENC", "the second row", "ENC A / B", "cutoff / res  (SEQ: step / note)", "SHIFT + A / B", "volume / tempo  (SEQ: cut / res)",
+  "SHIFT + ENC", "the second row", "ENC A / B", "cutoff / resonance", "SHIFT + A / B", "volume / tempo",
   "F1-F6", "the page's actions", "K1-K6  < >", "the six pages", "PLAY / STOP", "run (DAW leads)",
-  "REC", "step input (keys)", "DATA", "the next line", "ENTER", "a new line (GEN)", "SHIFT + STOP", "transpose to 0", "MENU", "credits, donate", "RETURN", "the GEN page" };
+  "REC", "step input (keys)", "DATA", "the next line", "ENTER", "a new line (GEN)", "SHIFT + STOP", "transpose to 0", "MENU", "credits, donate", "RETURN", "the GEN page", "SEQ: A / B", "step / its note", "SEQ: SHIFT+A/B", "cutoff / res" };
 /* the display's fonts have no accented capitals: É, Á drawn as E, A with an accent on top (the credit stays exact) */
 static void text_es(const char *u, int x, int y, int font, uint32_t c, int align)
 {
