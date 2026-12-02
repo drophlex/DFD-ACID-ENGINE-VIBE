@@ -1,6 +1,8 @@
 **DFD ACID ENGINE 1.2 · a native Vibe for VIBE FM.** An acid and dirty electro bass machine with a pattern generator.
 
-**New in 1.2 – the sound:**
+**New in 1.2.2 – the sequencer from the knobs:** on the SEQ page, encoder A picks the step (1–64, the view follows its 16-step block) and encoder B sets that step's note, heard as you turn it when stopped. SHIFT + A / B stay cutoff / resonance, so you can shape the filter while you program. The whole sequencer now works without pads: on the VIBE box and in the plug-in. Thanks to Sven Trogus for the idea.
+
+**In 1.2 – the sound:**
 - The acid filter keeps its scream when you drive it: the drive now saturates the input on its own and the resonance loop keeps its headroom (before, a hard-driven line went dull). ACID HOUSE / ACID TECHNO are rebuilt as the classic early-90s squelch – resonance on the edge, hard accents, overdrive after the filter.
 - DIRTY LAB: 11 sounds of heavy late-2000s electro – detuned saw walls, wavefolding, two overdrives, crush, sidechain pump. New: TALKING FILTH, BROKEN SPEAKER, ACID FILTH.
 - GROWL and VOWEL: a formant filter that makes the bass talk, opened by the envelope and the accent. WIDTH: mono-safe stereo.

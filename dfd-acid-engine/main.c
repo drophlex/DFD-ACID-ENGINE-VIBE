@@ -493,6 +493,14 @@ void vibe_on_event(const vibe_event *e)
   case VIBE_EV_PAD: if (e->down) pad_hit(e->id); break;
   case VIBE_EV_ENCODER:
     if (e->id <= VE_4) knob(e->id, e->value);
+    else if ((e->id == VE_A || e->id == VE_B) && page == PG_SEQ) {   /* 1.2.2: the SEQ page works from the knobs alone (no pads):  */
+      static float sacc[2]; int w = e->id == VE_B; sacc[w] += e->value;            /* A = the step (1–64, the view follows its   */
+      int d = (int)sacc[w]; sacc[w] -= (float)d;                                    /* 16-step block), B = that step's note;      */
+      if (shift) { if (w) setp(A_RES, getp(A_RES) + e->value * 0.01f); else setp(A_CUTOFF, getp(A_CUTOFF) * vd_exp2(e->value / 24.0f)); }
+      else if (d && !w) { sel = ((sel + d) % elen + elen) % elen; changed(); }      /* SHIFT + A / B: cutoff / resonance          */
+      else if (d) { acid_step *s = &ED[edit_ab][sel]; int v = s->note + d; s->note = (int8_t)(v < 12 ? 12 : v > 108 ? 108 : v);
+        s->flags |= AS_ON; changed(); if (!a_playing) { live(1, s->note, 100); live(0, s->note, 0); } }
+    }
     else if (e->id == VE_A) { if (shift) setp(A_VOLUME, getp(A_VOLUME) + e->value * 0.5f); else setp(A_CUTOFF, getp(A_CUTOFF) * vd_exp2(e->value / 24.0f)); }
     else if (e->id == VE_DATA) { static float dacc; dacc += e->value; int d = (int)dacc; dacc -= (float)d;
       if (d) { setp(X_VAR, (float)((((int)getp(X_VAR) - 1 + d) % ACID_NSEED + ACID_NSEED) % ACID_NSEED + 1)); generate(); } }
@@ -687,7 +695,7 @@ static void draw_header(void)
 }
 static const char *const HELP_ROWS[] = {
   "PADS", "steps on / off", "SHIFT + PAD", "accent", "KEYS", "transpose / play", "ENC 1-4", "the values shown",
-  "SHIFT + ENC", "the second row", "ENC A / B", "cutoff / resonance", "SHIFT + A / B", "volume / tempo",
+  "SHIFT + ENC", "the second row", "ENC A / B", "cutoff / res  (SEQ: step / note)", "SHIFT + A / B", "volume / tempo  (SEQ: cut / res)",
   "F1-F6", "the page's actions", "K1-K6  < >", "the six pages", "PLAY / STOP", "run (DAW leads)",
   "REC", "step input (keys)", "DATA", "the next line", "ENTER", "a new line (GEN)", "SHIFT + STOP", "transpose to 0", "MENU", "credits, donate", "RETURN", "the GEN page" };
 /* the display's fonts have no accented capitals: É, Á drawn as E, A with an accent on top (the credit stays exact) */

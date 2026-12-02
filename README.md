@@ -46,7 +46,7 @@ It's free and open source (GPL-3.0). If it makes your tracks better, a donation 
 | **PADS** | steps on / off (SHIFT: accent). On the SEQ page, a tap selects the step and a second tap switches it |
 | **KEYS** | while playing they **transpose** the line (C3 = as written); when stopped they play the voice. **REC** = STEP: keys write the selected step |
 | **Encoders 1–4** | the four values shown. SHIFT + encoder changes the second row |
-| **A / B** | cutoff / resonance (SHIFT: volume / tempo) |
+| **A / B** | cutoff / resonance (SHIFT: volume / tempo). **On the SEQ page:** A picks the step (1–64, the view follows its 16-step block) and B sets its note; SHIFT + A / B stay cutoff / resonance, so the whole sequencer works from the knobs, also without pads |
 | **F1–F6** | the page's actions, shown on the screen (GEN, MUTATE, PRESET, DIRTY!, PUMP …) |
 | **K1–K6, ◀ ▶** | GEN · SOUND · VOICE · DIRTY · FX · SEQ (GEN, the start page, on K1) |
 | **DATA · ENTER** | the next line · a new line (SEQ: the step on / off) · ENTER held: FOCUS |
