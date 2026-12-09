@@ -466,6 +466,26 @@ static void pad_hit(int i)
   sel = st; changed();
 }
 static void tab_touch(int x) { int p = x / 80; if (p >= 0 && p < 6) page = p; }
+/* 1.2.5 (README: Touch): what you see can be tapped – the same geometry as the drawing (header tabs 80 px, the info row
+   under it, the lane at draw_lane(16, 66, 448, 110)); each tap does what the key / encoder there does. */
+static void next_line(void) { setp(X_VAR, (float)(((int)getp(X_VAR)) % ACID_NSEED + 1)); generate(); }
+static void play_toggle(void);
+static void touch_down(int x, int y)
+{
+  if (y < 34) { tab_touch(x); return; }
+  if (y < 66) {                                              /* the info row: the name, BPM, A / B, PLAY */
+    if (x >= 400) play_toggle();
+    else if (x >= 300 && x < 345) { edit_ab ^= 1; changed(); }
+    else if (x < 290) next_line();                           /* as DATA: the next line */
+    return;
+  }
+  if (y < 176 && x >= 16 && x < 16 + 448) {                 /* a step of the lane: select it (and open SEQ); */
+    int st = (sel / 16) * 16 + (x - 16) / 28;                /* on SEQ, a tap on the selected step = ENTER    */
+    if (st >= elen) return;
+    if (page == PG_SEQ && st == sel) ED[edit_ab][sel].flags ^= AS_ON; else { sel = st; page = PG_SEQ; }
+    changed(); return;
+  }
+}
 static void stage_event(const vibe_event *e);
 static void play_toggle(void) { if (a_host) return; run_want = !(run_want); VIBE_RELEASE(); run_req++; }
 
@@ -541,7 +561,7 @@ void vibe_on_event(const vibe_event *e)
     if (e->id == 3) dirty_go();
     break;
   case VIBE_EV_PEDAL: if (e->id == VIBE_PEDAL_SWITCH) setp(A_FILL, e->down ? 1 : 0); break;
-  case VIBE_EV_TOUCH: if (e->id == VIBE_TOUCH_DOWN && VIBE_TOUCH_Y(e) < 34) tab_touch(VIBE_TOUCH_X(e));
+  case VIBE_EV_TOUCH: if (e->id == VIBE_TOUCH_DOWN) touch_down(VIBE_TOUCH_X(e), VIBE_TOUCH_Y(e));
     else if (e->id == VIBE_TOUCH_DOWN && VIBE_TOUCH_Y(e) >= 66 && VIBE_TOUCH_Y(e) < 176) { int i = (VIBE_TOUCH_X(e) - 16) / 28; if (i >= 0 && i < 16) pad_hit(i); }
     break;
   case VIBE_EV_STAGE: stage_event(e); break;

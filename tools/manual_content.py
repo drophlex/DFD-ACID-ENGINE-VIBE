@@ -11,7 +11,7 @@ def build(T, shot, table):
     P = []
     P.append(('cover', f'''
 <div><h1 style="font-size:52pt">DFD ACID ENGINE</h1><div class="tag">{T('acid and dirty electro bass machine for VIBE FM', 'máquina de bajos acid y dirty electro para VIBE FM')}</div>
-<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.2.4</div></div>
+<div class="ed">{T('Vibe edition · manual', 'edición Vibe · manual')} · v1.2.5</div></div>
 {shot('stage')}
 <div class="credit"><b>DARK FUNK DURCAL DESIGN · DESARROLLADO EN POLARIS SOUND LAB</b><br>Yucatán, México<br>
 Instagram @polaris.sound.lab · YouTube PolarisSoundLab · {REPO}<br><br>
