@@ -551,7 +551,12 @@ void vibe_on_event(const vibe_event *e)
 }
 
 /* ---------------------------------------------------------------------------------------------- the audio flow */
-static float sc_env, sqbuf[VIBE_MAX_BLOCK];
+static float sc_env, sqbuf[VIBE_MAX_BLOCK]; static float in_guard = 1.0f;   /* IN 1: the guard on the sum */
+static inline float in_knee(float x)   /* linear up to -3 dBFS, then a soft knee that never passes -1 dBFS */
+{
+  const float t = 0.7f, room = 0.891f - 0.7f; float a = x < 0 ? -x : x;
+  if (a <= t) return x; a = t + room * vd_tanh((a - t) / room); return x < 0 ? -a : a;
+}
 static int host_was, own_run, gate_cv;
 void vibe_on_audio(const float *in, float *l, float *r, int n)
 {
@@ -589,7 +594,12 @@ void vibe_on_audio(const float *in, float *l, float *r, int n)
       float o = 0;
       if (in_mode >= 2) o = vd_tanh(sqbuf[i] * (1.0f + amt * 2.0f)) * amt;
       float g = (in_mode & 1) ? 1.0f - amt * vd_clamp(sc_env * 4.0f, 0, 1) : 1.0f;
-      l[i] = vd_clamp(l[i] * g + o, -1, 1); r[i] = vd_clamp(r[i] * g + o, -1, 1);
+      /* Dec 2026: the sum used to be clamped at full scale, so a loud input or squelch crunched on every peak. Now a
+         gain guard turns the sum down to -1 dBFS (instant down, ~70 ms back up) instead of cutting the waveform off. */
+      float sl = l[i] * g + o, sr2 = r[i] * g + o, spk = vd_absf(sl) > vd_absf(sr2) ? vd_absf(sl) : vd_absf(sr2);
+      { const float want = spk > 0.7f ? 0.7f / spk : 1.0f;                            /* aims the sum at -3 dBFS:   */
+        in_guard += (want - in_guard) * (want < in_guard ? 0.02f : 0.0003f); }          /* ~1 ms down, ~70 ms back up */
+      l[i] = in_knee(sl * in_guard); r[i] = in_knee(sr2 * in_guard);                     /* the knee rounds what's over */
     }
     a_inlevel = pk > a_inlevel ? pk : a_inlevel * 0.95f;
   }
@@ -762,6 +772,11 @@ static void leds(void)
 }
 void vibe_on_draw(uint16_t *fb)
 {
+  /* SDK 29: where the knobs stand, every frame – a remote's knobs (the VIBE's iPad page) turn along */
+  for (int k = 0; k < 4; k++) { int i = KNOB[page][k + (shift ? 4 : 0)]; if (i >= 0) { float f = knob_frac(i); vibe_led_ring(VE_1 + k, f < 0 ? 0 : f > 1 ? 1 : f, PL[i].min < 0 && PL[i].max > 0); } }
+  if (page == PG_SEQ && !shift) vibe_led_ring(VE_A, elen > 1 ? (float)sel / (float)(elen - 1) : 0, 0);
+  else { float f = knob_frac(shift ? A_VOLUME : A_CUTOFF); vibe_led_ring(VE_A, f < 0 ? 0 : f > 1 ? 1 : f, 0); }
+  if (!(page == PG_SEQ && !shift)) { float f = knob_frac(shift ? A_BPM : A_RES); vibe_led_ring(VE_B, f < 0 ? 0 : f > 1 ? 1 : f, 0); }
   (void)fb;
   if (push_due) push_pattern();
   if (save_due && vibe_frames() >= save_at) save_now();

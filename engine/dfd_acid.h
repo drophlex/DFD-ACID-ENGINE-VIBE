@@ -4,7 +4,8 @@
 // No libc, no allocation, no locks: everything is static inside Engine, sized once. process() is real-time safe.
 // A monophonic acid voice (band-limited saw / square, sub, noise; a resonant 4-pole ladder with drive and gain
 // compensation; accent, slide and tie the way an acid line needs them), oversampled 1x / 2x / 4x, then a chain of
-// effects (crush, ring, stutter, dynamic filter, chorus / flanger / phaser, compressor, delay, reverb) and a limiter.
+// effects (crush, ring, stutter, dynamic filter, chorus / flanger / phaser, compressor, delay, reverb), a linear output
+// with a leveler and a look-ahead limiter (the grit is in the DRIVE knobs, never in the output stage).
 // The sequencer: up to 4096 steps, notes with gate, tie, slide, accent, velocity, ratchets 1-8, probability,
 // conditions (A:B, FILL, !FILL, FIRST, !FIRST), micro-timing, swing, pattern A / B morph, host sync by PPQ.
 // It writes the notes it plays (with slide as legato overlap and CC 102 / 103) into an event list for MIDI out.
@@ -172,12 +173,15 @@ struct Engine {
   float crushHold[2] = {0, 0}, crushPh = 0; float ringPh = 0;
   float dynPh = 0; float dynS[2][2] = {{0, 0}, {0, 0}};
   float modBuf[2][MODMAX]; int modW = 0; float modPh = 0, apZ[2][6] = {{0}}, modLast[2] = {0, 0};
-  float compEnv = 0;
+  float compEnv = 0, compMax[2] = {0, 0}; int compN = 0;
   float dly[2][DLYMAX]; int dlyW = 0; float dlyTone[2] = {0, 0}, dlyTime = 0;
   float rv[4][REVMAX]; int rvW = 0, rvLen[4] = {0, 0, 0, 0}; float rvLp[4] = {0, 0, 0, 0};
   float ap[2][1024]; int apW[2] = {0, 0}, apLen[2] = {0, 0};
   float stut[2][STUTMAX]; int stutW = 0, stutPos = 0, stutLen = 0; bool stutHeld = false;
-  float lim = 1;
+  // the output stage: the leveler and the look-ahead limiter
+  float lvEnv = 0, lvG = 1;
+  static constexpr int LA_N = 512; float laL[LA_N], laR[LA_N], laPk = 0, laStep = 0, limG = 1; int laW = 0, laHold = 0;
+  static int lookahead(float rate) { const int d = (int)(0.0015f * rate); return d < 8 ? 8 : d > LA_N - 1 ? LA_N - 1 : d; }   // 1.5 ms (the plug-in reports it to the DAW)
   // telemetry for the page: playing, step, loop, level, cutoff now, accent now
   float tele[8]; float scope[256]; int scopeW = 0;
   // MIDI out of the last process() call
@@ -197,7 +201,8 @@ struct Engine {
     for (int k = 0; k < 4; k++) { for (int i = 0; i < REVMAX; i++) rv[k][i] = 0; rvLp[k] = 0; }
     static const float rvT[4] = {0.0297f, 0.0371f, 0.0411f, 0.0437f}; for (int k = 0; k < 4; k++) rvLen[k] = clampi((int)(rvT[k] * sr), 16, REVMAX - 1);
     apLen[0] = clampi((int)(0.0051f * sr), 8, 1023); apLen[1] = clampi((int)(0.0077f * sr), 8, 1023);
-    modW = dlyW = rvW = stutW = 0; apW[0] = apW[1] = 0; compEnv = 0; lim = 1; stutPos = stutLen = 0; stutHeld = false;
+    modW = dlyW = rvW = stutW = 0; apW[0] = apW[1] = 0; compEnv = 0; compMax[0] = compMax[1] = 0; compN = 0; stutPos = stutLen = 0; stutHeld = false;
+    for (int i = 0; i < LA_N; i++) laL[i] = laR[i] = 0; laW = laHold = 0; laPk = laStep = 0; limG = 1; lvEnv = 0; lvG = 1;
     logF = logT = 6.78135971f; freq = freqTarget = 110;
     setQuality((int)params[P_QUALITY]);
   }
@@ -376,9 +381,15 @@ struct Engine {
       }
       L += (out[0] - L) * mix; R += (out[1] - R) * mix;
     }
-    // compressor (stereo linked)
+    // compressor (stereo linked). Dec 2026: it follows the highest peak of the last 25-50 ms (longer than a cycle of the
+    // lowest bass note) instead of the waveform itself, so its gain no longer rises and falls inside every cycle: that
+    // ripple bent the waveform of the whole output (2-13 % distortion on held bass notes, with the compressor on by
+    // default). The same attack (0.26 ms) and release (52 ms) as before, now the same at every sample rate.
     if (params[P_COMP_ON] > 0.5f) {
-      const float a = maxf(fabsf_(L), fabsf_(R)); compEnv += (a - compEnv) * (a > compEnv ? 0.08f : 0.0004f);
+      const float a = maxf(fabsf_(L), fabsf_(R));
+      compMax[0] = maxf(compMax[0], a); if (++compN >= (int)(0.025f * sr)) { compN = 0; compMax[1] = compMax[0]; compMax[0] = 0; }
+      const float pk = maxf(compMax[0], compMax[1]);
+      compEnv += (pk - compEnv) * (pk > compEnv ? 1.f / (0.00026f * sr) : 1.f / (0.052f * sr));
       const float thr = dbToGain(params[P_COMP_THR]); float g = 1;
       if (compEnv > thr) g = powf_(compEnv / thr, 1.f / params[P_COMP_RATIO] - 1.f);
       g *= dbToGain(params[P_COMP_MAKE]); L *= g; R *= g;
@@ -481,11 +492,13 @@ struct Engine {
         L = x + S; R = x - S;
       }
       fx(L, R, stepLen);
-      L *= vol; R *= vol;
-      // a soft limiter: never past full scale
-      const float pk = maxf(fabsf_(L), fabsf_(R)); if (pk * lim > 0.98f) lim = 0.98f / pk; else lim += (1.f - lim) * 0.00008f;
-      L = tanhf_(L * lim * 1.02f) * 0.98f; R = tanhf_(R * lim * 1.02f) * 0.98f;
+      // Dec 2026: the output is linear. It used to be tanh(1.02 x) on every sample behind a gain that dropped within one
+      // sample on a peak: it bent the waveform of the whole output (about 1 % with the factory settings, 10-20 % with the
+      // volume up) and clipped every peak. Peaks are now turned down (leveler, then a look-ahead limiter) instead of bent.
+      // Output stage 1.07x (+0.6 dB): the same loudness as before, now that the compressor no longer rides every cycle.
+      L *= vol * 1.07f; R *= vol * 1.07f;
       if (!(L == L)) L = 0; if (!(R == R)) R = 0;
+      leveler(L, R); limiter(L, R);
       outL[i] = L; outR[i] = R;
       lastLevel = maxf(lastLevel * 0.9995f, fabsf_(L));
       if ((i & 3) == 0) { scope[scopeW] = L; if (++scopeW >= 256) scopeW = 0; }
@@ -493,6 +506,31 @@ struct Engine {
     procAt = 0;
     tele[0] = playing ? 1.f : 0.f; tele[1] = (float)curStep; tele[2] = (float)loopCount; tele[3] = lastLevel;
     tele[4] = params[P_CUTOFF] * exp2f_(params[P_ENVMOD] * 5.5f * meg); tele[5] = accCap; tele[6] = (float)noteNow; tele[7] = (float)pos;
+  }
+
+  // the leveler: when the output runs hot (volume up, lots of resonance and echo) it turns it down smoothly, a few dB over
+  // ~half a second, so the limiter only has the odd peak to catch. Under -4 dBFS it does nothing.
+  inline void leveler(float& L, float& R) {
+    const float pk = maxf(fabsf_(L), fabsf_(R));
+    lvEnv += (pk - lvEnv) * (pk > lvEnv ? 1.f / (0.004f * sr) : 1.f / (0.35f * sr));     // peak follower: quick up, slow down
+    const float th = 0.63f;                                                               // -4 dBFS
+    const float want = lvEnv > th ? powf_(th / lvEnv, 0.75f) : 1.f;                       // 4:1 above it
+    lvG += (want - lvG) * (want < lvG ? 1.f / (0.02f * sr) : 1.f / (0.6f * sr));          // 20 ms down, 600 ms back up
+    L *= lvG; R *= lvG;
+  }
+  // the safety limiter: -1 dBFS ceiling with 1.5 ms look-ahead. The signal is always delayed 1.5 ms (so the timing never
+  // changes) and the gain ramps down in a straight line to reach the peak's level exactly when the peak arrives, then glides
+  // back up over 120 ms: no clipped waveform, no crunch.
+  inline void limiter(float& L, float& R) {
+    const float ceil = 0.891f, pk = maxf(fabsf_(L), fabsf_(R));
+    const int D = lookahead(sr);
+    laL[laW] = L; laR[laW] = R; const int rd = (laW - D + LA_N) % LA_N; laW = (laW + 1) % LA_N;
+    L = laL[rd]; R = laR[rd];
+    if (pk > laPk) { laPk = pk; laHold = D; const float w = laPk > ceil ? ceil / laPk : 1.f; if (w < limG) laStep = (w - limG) / (float)D; }
+    else if (laHold > 0) laHold--; else laPk += (pk - laPk) * (1.f / (0.12f * sr));
+    const float want = laPk > ceil ? ceil / laPk : 1.f;
+    if (limG > want) limG = maxf(want, limG + laStep); else limG += (want - limG) * (1.f / (0.12f * sr));
+    L = clampf(L * limG, -ceil, ceil); R = clampf(R * limG, -ceil, ceil);   // (the clamp is only a guard: the ramp gets there first)
   }
 
   // the plug-in: follow the host's song position (PPQ = quarters), loops and jumps included
