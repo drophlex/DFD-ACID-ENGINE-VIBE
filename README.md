@@ -15,6 +15,10 @@ Instagram [@polaris.sound.lab](https://www.instagram.com/polaris.sound.lab/) · 
 
 It's free and open source (GPL-3.0). If it makes your tracks better, a donation keeps the lab running.
 
+> **🏆 DFD ACID ENGINE is in the VIBE Box Challenge.** Voting on The Firmware Hub runs **19–26 December 2026**: [vote for it here](https://thefirmwarehub.com/lab/#contest) – one hub account, one vote (a link by mail, no password). Like it already? Give it a ♡ on [its card](https://thefirmwarehub.com/platform/#instruments) and tell a friend who makes music.
+>
+> **🏆 DFD ACID ENGINE participa en el VIBE Box Challenge.** La votación en The Firmware Hub es del **19 al 26 de diciembre de 2026**: [vota aquí](https://thefirmwarehub.com/lab/#contest) – una cuenta del hub, un voto (un enlace por correo, sin contraseña).
+
 ## What it does
 
 - **GEN:** 16 styles × 4 scales × 32 variations, plus 12 factory patterns. Turning a knob gives you a new line instantly. The styles are acid house, acid techno, filter house, big beat, rave, braindance, electro, hypnotic, dirty house, fidget, and the DIRTY LAB's octave pump, zap bounce, grind 16ths, call & response, stab gate and drop ride. Each style recreates a genre's technique (its rhythm grid, note palette, and accent and slide habits); none of them copies a riff.
