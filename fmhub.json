@@ -7,6 +7,6 @@
  "cheat": "https://github.com/drophlex/DFD-ACID-ENGINE-VIBE/blob/main/manual/DFD-ACID-ENGINE-Vibe-Manual-EN.pdf",
  "image": "docs/images/fmhub-card.png",
  "color": "#C1FF3A",
- "video": "https://www.youtube.com/watch?v=a-la2oUTdow",
+ "video": "https://raw.githubusercontent.com/drophlex/DFD-ACID-ENGINE-VIBE/main/docs/video/DFD-ACID-ENGINE-VIBE-trailer.mp4",
  "sounds": "own: tests/guitar.wav is a plucked-string test signal synthesized by tools/make_test_guitar.py"
 }
